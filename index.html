@@ -1,0 +1,5001 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java Collections Framework</title>
+    <link rel="icon" href="logo.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap");
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #07090f;
+        --bg2: #0d1018;
+        --bg3: #111520;
+        --bg4: #171c2e;
+        --bg5: #1e2540;
+        --surface: #131829;
+        --surface2: #1a2035;
+        --border: #1f2940;
+        --border2: #2a3555;
+        --border3: #3a4870;
+        --text: #e8edf8;
+        --text2: #8a96b8;
+        --text3: #4e5d84;
+        --blue: #4f8ef7;
+        --blue2: #6ba3ff;
+        --blue-bg: #071230;
+        --blue-border: #1a3870;
+        --blue-glow: rgba(79, 142, 247, 0.25);
+        --gold: #d4a843;
+        --gold2: #f0c862;
+        --gold-bg: #1e1500;
+        --gold-border: #5a3e00;
+        --gold-glow: rgba(212, 168, 67, 0.2);
+        --red: #e8414d;
+        --red-bg: #200a0c;
+        --red-border: #6b1820;
+        --red-glow: rgba(232, 65, 77, 0.2);
+        --green: #2ecc7a;
+        --green-bg: #041a10;
+        --green-border: #0e5530;
+        --green-glow: rgba(46, 204, 122, 0.2);
+        --purple: #9b6cf7;
+        --purple-bg: #120a28;
+        --purple-border: #3d1f8a;
+        --purple-glow: rgba(155, 108, 247, 0.2);
+        --teal: #2dcbb0;
+        --teal-bg: #041a16;
+        --teal-border: #0d5548;
+        --teal-glow: rgba(45, 203, 176, 0.2);
+        --orange: #f07d3e;
+        --orange-bg: #200d00;
+        --orange-border: #6b3010;
+        --orange-glow: rgba(240, 125, 62, 0.2);
+        --radius: 10px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.6);
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 20% 0%,
+            rgba(79, 142, 247, 0.07) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 80% 100%,
+            rgba(155, 108, 247, 0.06) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse 50% 30% at 50% 50%,
+            rgba(45, 203, 176, 0.03) 0%,
+            transparent 60%
+          );
+      }
+      .navbar {
+        background: rgba(7, 9, 15, 0.85);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        height: 60px;
+        position: sticky;
+        top: 0;
+        z-index: 200;
+      }
+      .navbar::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(79, 142, 247, 0.4),
+          transparent
+        );
+      }
+      .nav-brand {
+        font-size: 16px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #4f8ef7, #9b6cf7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        letter-spacing: -0.5px;
+      }
+      .nav-brand i {
+        font-size: 22px;
+        color: #4f8ef7;
+        -webkit-text-fill-color: #4f8ef7;
+      }
+      .nav-london {
+        font-size: 11px;
+        color: var(--gold);
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        border: 1px solid var(--gold-border);
+        background: var(--gold-bg);
+        border-radius: 4px;
+        padding: 2px 8px;
+        box-shadow: 0 0 10px var(--gold-glow);
+      }
+      .nav-sep {
+        color: var(--border3);
+        font-size: 20px;
+      }
+      .nav-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .nav-breadcrumb .crumb-active {
+        color: var(--blue2);
+        font-weight: 600;
+      }
+      .nav-spacer {
+        flex: 1;
+      }
+      .main {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        position: relative;
+        z-index: 1;
+      }
+      .hero {
+        text-align: center;
+        padding: 2rem 1rem 1rem;
+      }
+      .hero-title {
+        font-size: 36px;
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+        background: linear-gradient(
+          135deg,
+          #e8edf8 0%,
+          #4f8ef7 50%,
+          #9b6cf7 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+      }
+      .hero-sub {
+        font-size: 15px;
+        color: var(--text2);
+        font-weight: 400;
+        letter-spacing: 0.01em;
+      }
+      .hero-sub span {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .sec-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1rem;
+      }
+      .sec-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--border2), transparent);
+      }
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .type-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border2);
+        background: var(--surface);
+        padding: 1.75rem 1.5rem;
+        cursor: pointer;
+        transition:
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        transform-style: preserve-3d;
+      }
+      .type-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.04) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .type-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 255, 255, 0.06) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .type-card:hover::after {
+        opacity: 1;
+      }
+      .type-card:hover {
+        transform: translateY(-6px) scale(1.01);
+        border-color: var(--card-color, var(--blue));
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px var(--card-glow, var(--blue-glow));
+      }
+      .type-card:active {
+        transform: translateY(-2px) scale(0.99);
+      }
+      .tc-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--card-color, var(--blue)),
+          transparent
+        );
+        opacity: 0.6;
+      }
+      .tc-shine {
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 40%;
+        height: 200%;
+        background: linear-gradient(
+          105deg,
+          transparent,
+          rgba(255, 255, 255, 0.04),
+          transparent
+        );
+        transform: skewX(-15deg);
+        transition: left 0.6s ease;
+      }
+      .type-card:hover .tc-shine {
+        left: 120%;
+      }
+      .tc-glow-orb {
+        position: absolute;
+        bottom: -30px;
+        right: -20px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--card-color, var(--blue)) 0%,
+          transparent 70%
+        );
+        opacity: 0.08;
+        transition: opacity 0.3s;
+      }
+      .type-card:hover .tc-glow-orb {
+        opacity: 0.15;
+      }
+      .tc-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--card-bg, var(--blue-bg));
+        border: 1px solid var(--card-border, var(--blue-border));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--card-color, var(--blue));
+        margin-bottom: 1rem;
+        box-shadow: 0 0 20px var(--card-glow, var(--blue-glow));
+        transition:
+          box-shadow 0.3s,
+          transform 0.3s;
+      }
+      .type-card:hover .tc-icon {
+        box-shadow: 0 0 30px var(--card-glow, var(--blue-glow));
+        transform: scale(1.08) rotate(-3deg);
+      }
+      .tc-name {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.4px;
+        margin-bottom: 0.35rem;
+      }
+      .tc-desc {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.55;
+        margin-bottom: 1rem;
+      }
+      .tc-badge-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+      }
+      .tc-badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--card-bg, var(--blue-bg));
+        color: var(--card-color, var(--blue));
+        border: 1px solid var(--card-border, var(--blue-border));
+      }
+      .tc-impl-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tc-impl-chip {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text2);
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .tc-impl-chip:hover {
+        color: var(--card-color, var(--blue));
+        border-color: var(--card-border, var(--blue-border));
+        background: var(--card-bg, var(--blue-bg));
+        transform: translateY(-1px);
+      }
+      .tc-impl-chip i {
+        font-size: 11px;
+      }
+      .cat-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .cat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .impl-chip {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+      .impl-chip::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.03),
+          transparent
+        );
+        pointer-events: none;
+      }
+      .impl-chip:hover {
+        border-color: var(--blue);
+        color: var(--blue2);
+        background: var(--blue-bg);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px var(--blue-glow);
+      }
+      .impl-chip i {
+        font-size: 14px;
+      }
+      .hier-wrap {
+        overflow-x: auto;
+        padding: 0.75rem 0;
+        display: flex;
+        justify-content: center;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text2);
+        cursor: pointer;
+        border: 1px solid var(--border2);
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 8px 16px;
+        transition: all 0.2s;
+        font-weight: 600;
+      }
+      .back-btn:hover {
+        color: var(--text);
+        border-color: var(--blue);
+        background: var(--blue-bg);
+        box-shadow: 0 4px 12px var(--blue-glow);
+      }
+      .info-card {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .info-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(79, 142, 247, 0.3),
+          transparent
+        );
+      }
+      .info-card h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        letter-spacing: -0.4px;
+      }
+      .info-card h2 i {
+        font-size: 22px;
+        color: var(--blue);
+      }
+      .info-card p {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.7;
+      }
+      .cap-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+        margin-top: 1rem;
+      }
+      .cap-badge {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 0.85rem 1rem;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .cap-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--blue),
+          transparent
+        );
+        opacity: 0.4;
+      }
+      .cap-badge:hover {
+        border-color: var(--blue-border);
+      }
+      .cap-lbl {
+        font-size: 10px;
+        color: var(--text3);
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+      }
+      .cap-val {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .cap-formula {
+        font-size: 11px;
+        color: var(--blue2);
+        font-family: "JetBrains Mono", monospace;
+        margin-top: 4px;
+        word-break: break-all;
+        line-height: 1.5;
+      }
+      .button-wrapper {
+        display: flex;
+        justify-content: center; /* horizontal center */
+        align-items: center; /* vertical center if parent has height */
+        gap: 20px; /* spacing between buttons */
+        margin: 2rem 0; /* space above/below */
+      }
+      .btn-demo {
+        background: linear-gradient(135deg, #1a4a9e, #3870d0, #1a4a9e);
+        background-size: 200% 100%;
+        color: #fff;
+        border: 1px solid #2a5eb0;
+        border-radius: var(--radius);
+        padding: 10px 22px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px rgba(79, 142, 247, 0.3);
+        font-family: "Inter", sans-serif;
+      }
+      .btn-demo:hover {
+        background-position: 100% 0;
+        box-shadow: 0 6px 24px rgba(79, 142, 247, 0.5);
+        transform: translateY(-2px);
+      }
+      .btn-demo:active {
+        transform: scale(0.97);
+      }
+      .ops-inputs {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem;
+        align-items: flex-end;
+      }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .input-group label {
+        font-size: 10px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+      }
+      .ops-inputs input {
+        height: 40px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border2);
+        background: var(--bg4);
+        color: var(--text);
+        padding: 0 14px;
+        font-size: 13px;
+        width: 140px;
+        font-family: "Inter", sans-serif;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .ops-inputs input:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px var(--blue-glow);
+      }
+      .ops-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .op-btn {
+        border: 1px solid;
+        border-radius: var(--radius);
+        padding: 9px 18px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-family: "Inter", sans-serif;
+        position: relative;
+        overflow: hidden;
+      }
+      .op-btn::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        pointer-events: none;
+      }
+      .op-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.15);
+      }
+      .op-btn:active {
+        transform: scale(0.97);
+      }
+      .btn-add {
+        background: var(--green-bg);
+        color: var(--green);
+        border-color: var(--green-border);
+        box-shadow: 0 2px 8px var(--green-glow);
+      }
+      .btn-remove {
+        background: var(--red-bg);
+        color: var(--red);
+        border-color: var(--red-border);
+        box-shadow: 0 2px 8px var(--red-glow);
+      }
+      .btn-get {
+        background: var(--blue-bg);
+        color: var(--blue2);
+        border-color: var(--blue-border);
+        box-shadow: 0 2px 8px var(--blue-glow);
+      }
+      .btn-set {
+        background: var(--orange-bg);
+        color: var(--orange);
+        border-color: var(--orange-border);
+        box-shadow: 0 2px 8px var(--orange-glow);
+      }
+      .btn-search {
+        background: var(--purple-bg);
+        color: var(--purple);
+        border-color: var(--purple-border);
+        box-shadow: 0 2px 8px var(--purple-glow);
+      }
+      .btn-clear {
+        background: var(--red-bg);
+        color: #e8414daa;
+        border-color: var(--red-border);
+      }
+      .btn-size {
+        background: var(--bg4);
+        color: var(--text2);
+        border-color: var(--border2);
+      }
+      .btn-contains {
+        background: var(--purple-bg);
+        color: var(--purple);
+        border-color: var(--purple-border);
+      }
+      .btn-peek {
+        background: var(--gold-bg);
+        color: var(--gold2);
+        border-color: var(--gold-border);
+        box-shadow: 0 2px 8px var(--gold-glow);
+      }
+      .op-log {
+        font-size: 13px;
+        color: var(--text2);
+        font-family: "JetBrains Mono", monospace;
+        background: var(--bg4);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        transition: border-color 0.3s;
+      }
+      .log-ok {
+        color: var(--green);
+      }
+      .log-err {
+        color: var(--red);
+      }
+      .log-info {
+        color: var(--blue2);
+      }
+      .viz-container {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        min-height: 220px;
+        position: relative;
+        overflow: hidden;
+      }
+      .viz-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(45, 203, 176, 0.3),
+          transparent
+        );
+      }
+      .viz-title {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .viz-title i {
+        color: var(--teal);
+      }
+      .array-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .array-row {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .array-cell {
+        width: 60px;
+        height: 60px;
+        border: 2px solid var(--border2);
+        border-radius: 10px;
+        background: var(--bg4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text3);
+        position: relative;
+        transition: all 0.35s ease;
+        flex-shrink: 0;
+      }
+      .array-cell.filled {
+        background: var(--blue-bg);
+        border-color: var(--blue);
+        color: var(--blue2);
+        box-shadow: 0 0 12px var(--blue-glow);
+      }
+      .array-cell.highlight {
+        background: #042010;
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateY(-8px);
+        box-shadow: 0 8px 24px var(--green-glow);
+      }
+      .array-cell.removing {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red);
+        transform: scale(0.82);
+        opacity: 0.4;
+      }
+      .array-cell.search-hit {
+        background: var(--purple-bg);
+        border-color: var(--purple);
+        color: var(--purple);
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px var(--purple-glow);
+      }
+      .array-cell .cell-val {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .array-cell .cell-idx {
+        font-size: 9px;
+        color: var(--text3);
+        position: absolute;
+        bottom: 2px;
+        right: 4px;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .resize-notice {
+        font-size: 12px;
+        color: var(--blue2);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        border-radius: 6px;
+        padding: 6px 12px;
+      }
+      .linked-viz {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0;
+        padding: 10px 0;
+        min-height: 90px;
+      }
+      .ll-node {
+        display: flex;
+        align-items: center;
+      }
+      .ll-box {
+        display: flex;
+        border: 2px solid var(--blue-border);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s;
+        min-width: 100px;
+        box-shadow: 0 0 10px var(--blue-glow);
+      }
+      .ll-data {
+        background: var(--blue-bg);
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--blue2);
+        border-right: 1px solid var(--blue-border);
+        flex: 1;
+        text-align: center;
+      }
+      .ll-ptr {
+        background: var(--bg4);
+        padding: 10px 8px;
+        font-size: 10px;
+        color: var(--text3);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .ll-box.highlight .ll-data {
+        background: #042010;
+        color: var(--green);
+        border-right-color: var(--green-border);
+      }
+      .ll-box.highlight {
+        border-color: var(--green-border);
+        box-shadow: 0 0 14px var(--green-glow);
+      }
+      .ll-box.removing .ll-data {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .ll-box.removing {
+        border-color: var(--red-border);
+        transform: scale(0.86);
+        opacity: 0.4;
+      }
+      .ll-arrow {
+        font-size: 20px;
+        color: var(--blue-border);
+        margin: 0 4px;
+        display: flex;
+        align-items: center;
+      }
+      .ll-null {
+        font-size: 12px;
+        color: var(--text3);
+        font-family: "JetBrains Mono", monospace;
+        margin-left: 6px;
+        padding: 10px;
+      }
+      .ll-head-lbl,
+      .ll-tail-lbl {
+        font-size: 9px;
+        text-align: center;
+        color: var(--text3);
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .ll-node-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .map-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .map-bucket {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        min-height: 44px;
+        transition: border-color 0.2s;
+      }
+      .map-bucket:hover {
+        border-color: var(--border2);
+      }
+      .bucket-idx {
+        font-size: 10px;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--text3);
+        min-width: 72px;
+        padding-top: 3px;
+        flex-shrink: 0;
+      }
+      .bucket-chain {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        flex: 1;
+      }
+      .bucket-entry {
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--blue2);
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 0 8px var(--blue-glow);
+      }
+      .bucket-entry.highlight {
+        background: #042010;
+        border-color: var(--green-border);
+        color: var(--green);
+        box-shadow: 0 0 12px var(--green-glow);
+      }
+      .bucket-entry.removing {
+        background: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red);
+        opacity: 0.4;
+        transform: scale(0.86);
+      }
+      .bucket-arrow {
+        color: var(--border2);
+        font-size: 14px;
+      }
+      .map-legend {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 12px;
+      }
+      .tree-viz {
+        overflow-x: auto;
+        overflow-y: visible;
+        padding: 8px 0;
+      }
+      .tree-svg {
+        display: block;
+      }
+      .set-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 4px 0;
+      }
+      .set-items {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        min-height: 60px;
+        align-items: center;
+      }
+      .set-pill {
+        background: var(--purple-bg);
+        border: 2px solid var(--purple-border);
+        border-radius: 24px;
+        padding: 9px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--purple);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 0 10px var(--purple-glow);
+      }
+      .set-pill.highlight {
+        background: #042010;
+        border-color: var(--green-border);
+        color: var(--green);
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px var(--green-glow);
+      }
+      .set-pill.removing {
+        background: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red);
+        transform: scale(0.85);
+        opacity: 0.4;
+      }
+      .set-pill.dup-reject {
+        background: var(--red-bg);
+        border-color: var(--red-border);
+        color: var(--red);
+        animation: shake 0.3s;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-4px);
+        }
+        75% {
+          transform: translateX(4px);
+        }
+      }
+      .set-notice {
+        font-size: 12px;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--red-bg);
+        border: 1px solid var(--red-border);
+        border-radius: 6px;
+        padding: 6px 12px;
+      }
+      .queue-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 4px 0;
+      }
+      .queue-track {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        flex-wrap: wrap;
+        min-height: 72px;
+      }
+      .queue-end-lbl {
+        font-size: 10px;
+        color: var(--text3);
+        padding: 0 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .queue-end-lbl span {
+        font-size: 10px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 2px 7px;
+      }
+      .q-cell {
+        width: 68px;
+        height: 60px;
+        background: var(--bg4);
+        border: 2px solid var(--border2);
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        transition: all 0.3s;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .q-cell:first-of-type {
+        border-radius: 10px 0 0 10px;
+      }
+      .q-cell:last-of-type {
+        border-radius: 0 10px 10px 0;
+      }
+      .q-cell.filled {
+        background: #062020;
+        border-color: var(--teal);
+        color: var(--teal);
+        box-shadow: 0 0 10px var(--teal-glow);
+      }
+      .q-cell.dequeuing {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red);
+        transform: translateX(-10px) scale(0.86);
+        opacity: 0.3;
+      }
+      .q-cell.enqueuing {
+        background: #042010;
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateY(-7px);
+        box-shadow: 0 8px 20px var(--green-glow);
+      }
+      .stack-viz {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 5px;
+        min-height: 130px;
+        padding: 4px 0;
+        max-width: 240px;
+      }
+      .stack-cell {
+        background: var(--bg4);
+        border: 2px solid var(--border2);
+        border-radius: 10px;
+        padding: 11px 18px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text2);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stack-cell.top {
+        background: var(--blue-bg);
+        border-color: var(--blue);
+        color: var(--blue2);
+        box-shadow: 0 0 12px var(--blue-glow);
+      }
+      .stack-cell.top::after {
+        content: "← top";
+        font-size: 11px;
+        color: var(--text3);
+        font-weight: 400;
+      }
+      .stack-cell.pushing {
+        background: #042010;
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateX(10px);
+        box-shadow: 0 0 14px var(--green-glow);
+      }
+      .stack-cell.popping {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red);
+        transform: translateX(-14px);
+        opacity: 0.3;
+      }
+      .pq-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .pq-heap-tree {
+        overflow-x: auto;
+      }
+      .pq-array-row {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .pq-cell {
+        width: 56px;
+        height: 52px;
+        background: #062020;
+        border: 2px solid var(--teal-border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--teal);
+        transition: all 0.3s;
+        flex-shrink: 0;
+        box-shadow: 0 0 8px var(--teal-glow);
+      }
+      .pq-cell.highlight {
+        background: #042010;
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px var(--green-glow);
+      }
+      .pq-cell.removing {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red);
+        opacity: 0.4;
+        transform: scale(0.83);
+      }
+      .pq-cell .pq-idx {
+        font-size: 8px;
+        color: var(--text3);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .pq-min-badge {
+        font-size: 12px;
+        color: var(--teal);
+        background: #062020;
+        border: 1px solid var(--teal-border);
+        border-radius: 7px;
+        padding: 5px 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 0 10px var(--teal-glow);
+      }
+      .deque-viz {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .deque-track {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .deque-cell {
+        width: 64px;
+        height: 56px;
+        background: var(--bg4);
+        border: 2px solid var(--border2);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text2);
+        transition: all 0.3s;
+        flex-shrink: 0;
+        position: relative;
+      }
+      .deque-cell.filled {
+        background: #062020;
+        border-color: var(--teal-border);
+        color: var(--teal);
+        box-shadow: 0 0 10px var(--teal-glow);
+      }
+      .deque-cell.front-mark::before {
+        content: "head";
+        position: absolute;
+        top: -20px;
+        font-size: 9px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .deque-cell.rear-mark::after {
+        content: "tail";
+        position: absolute;
+        bottom: -20px;
+        font-size: 9px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .deque-cell.highlight {
+        background: #042010;
+        border-color: var(--green);
+        color: var(--green);
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px var(--green-glow);
+      }
+      .deque-cell.removing {
+        background: var(--red-bg);
+        border-color: var(--red);
+        color: var(--red);
+        opacity: 0.35;
+        transform: scale(0.83);
+      }
+      .props-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 8px;
+        margin-top: 0.75rem;
+      }
+      .prop-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 9px 14px;
+        transition: border-color 0.2s;
+      }
+      .prop-row:hover {
+        border-color: var(--border2);
+      }
+      .prop-key {
+        font-size: 12px;
+        color: var(--text2);
+        font-weight: 500;
+      }
+      .prop-val {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .prop-good {
+        color: var(--green);
+      }
+      .prop-warn {
+        color: var(--gold);
+      }
+      .prop-bad {
+        color: var(--red);
+      }
+      .prop-neutral {
+        color: var(--blue2);
+      }
+      .complex-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 0.75rem;
+      }
+      .complex-table th {
+        text-align: left;
+        padding: 9px 14px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-bottom: 1px solid var(--border);
+      }
+      .complex-table td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .complex-table tr:last-child td {
+        border-bottom: none;
+      }
+      .complex-table td:first-child {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--text2);
+        font-size: 12px;
+      }
+      .o1 {
+        color: var(--green);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .ologn {
+        color: var(--blue2);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .on {
+        color: var(--gold);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .viz-empty {
+        color: var(--text3);
+        font-size: 13px;
+        padding: 24px 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .how-card {
+        background: var(--bg4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.1rem;
+        margin-top: 0.75rem;
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.8;
+      }
+      .global-hier-card {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .global-hier-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 168, 67, 0.4),
+          transparent
+        );
+      }
+      .compare-wrap {
+        overflow-x: auto;
+      }
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        min-width: 600px;
+      }
+      .compare-table th {
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-bottom: 2px solid var(--border2);
+        white-space: nowrap;
+      }
+      .compare-table td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      .compare-table tr:last-child td {
+        border-bottom: none;
+      }
+      .compare-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .compare-table .impl-name {
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .compare-table .impl-name i {
+        font-size: 13px;
+      }
+      .ct-good {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .ct-bad {
+        color: var(--red);
+        font-weight: 600;
+      }
+      .ct-warn {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .ct-neutral {
+        color: var(--blue2);
+        font-weight: 600;
+      }
+      .ct-mono {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+      }
+      .cheatsheet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 0.5rem;
+      }
+      .cs-card {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.1rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .cs-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--cs-color, var(--blue)),
+          transparent
+        );
+        opacity: 0.6;
+      }
+      .cs-card-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cs-card-title i {
+        color: var(--cs-color, var(--blue));
+        font-size: 14px;
+      }
+      .cs-use {
+        font-size: 12px;
+        color: var(--text2);
+        line-height: 1.7;
+        margin-bottom: 0.6rem;
+      }
+      .cs-tag-row {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .cs-tag {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.06em;
+        background: var(--cs-bg, var(--blue-bg));
+        color: var(--cs-color, var(--blue));
+        border: 1px solid var(--cs-border, var(--blue-border));
+      }
+      .code-block {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem 1.25rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-x: auto;
+        margin-top: 0.75rem;
+        position: relative;
+      }
+      .code-block .kw {
+        color: #9b6cf7;
+      }
+      .code-block .cls {
+        color: #4f8ef7;
+      }
+      .code-block .str {
+        color: #2ecc7a;
+      }
+      .code-block .cmt {
+        color: #4e5d84;
+        font-style: italic;
+      }
+      .code-block .num {
+        color: #f07d3e;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        color: var(--text3);
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 10px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .copy-btn:hover {
+        color: var(--text);
+        border-color: var(--blue);
+      }
+      .tab-bar {
+        display: flex;
+        gap: 4px;
+        border-bottom: 1px solid var(--border2);
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+      }
+      .tab-btn {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text3);
+        padding: 8px 16px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "Inter", sans-serif;
+      }
+      .tab-btn:hover {
+        color: var(--text2);
+      }
+      .tab-btn.active {
+        color: var(--blue2);
+        border-bottom-color: var(--blue);
+      }
+      .tab-pane {
+        display: none;
+      }
+      .tab-pane.active {
+        display: block;
+      }
+      @media (max-width: 700px) {
+        .navbar {
+          padding: 0 1rem;
+          gap: 0.5rem;
+        }
+        .nav-brand span {
+          display: none;
+        }
+        .main {
+          padding: 1rem;
+        }
+        .type-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-title {
+          font-size: 24px;
+        }
+      }
+      /* ===== DEMO TAB ===== */
+      .demo-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .demo-desc-bar {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--text2);
+        font-family: "JetBrains Mono", monospace;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: border-color 0.3s;
+        border-left: 3px solid var(--blue);
+      }
+      .demo-step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--blue-bg);
+        border: 1px solid var(--blue-border);
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--blue2);
+        flex-shrink: 0;
+      }
+      .demo-progress {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 0.25rem;
+      }
+      .demo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border2);
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        flex-shrink: 0;
+      }
+      .demo-dot.active {
+        background: var(--blue);
+        transform: scale(1.3);
+      }
+      .demo-dot.done {
+        background: var(--green);
+      }
+      .demo-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn-demo-play {
+        background: linear-gradient(135deg, #0c3d1e, #1a7a3d, #0c3d1e);
+        color: #2ecc7a;
+        border: 1px solid var(--green-border);
+        border-radius: var(--radius);
+        padding: 10px 22px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: all 0.3s;
+        box-shadow: 0 4px 16px var(--green-glow);
+        font-family: "Inter", sans-serif;
+      }
+      .btn-demo-play:hover {
+        filter: brightness(1.15);
+        transform: translateY(-2px);
+      }
+      .btn-demo-play:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn-demo-reset {
+        background: var(--bg4);
+        color: var(--text2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 10px 18px;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        transition: all 0.2s;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-demo-reset:hover {
+        border-color: var(--blue);
+        color: var(--blue2);
+      }
+      .demo-speed-label {
+        font-size: 12px;
+        color: var(--text3);
+        margin-left: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .demo-speed-label select {
+        background: var(--bg4);
+        border: 1px solid var(--border2);
+        border-radius: 6px;
+        color: var(--text2);
+        font-size: 12px;
+        padding: 4px 8px;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      @keyframes elemPop {
+        0% {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        60% {
+          transform: scale(1.12);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">
+        <i class="ti ti-cpu"></i><span>Java Collections</span>
+      </div>
+
+      <div class="nav-breadcrumb" id="breadcrumb"></div>
+      <div class="nav-spacer"></div>
+      <button
+        class="back-btn"
+        id="globalCompareBtn"
+        onclick="showCompare()"
+        style="font-size: 11px; padding: 6px 12px; display: none"
+      >
+        <i class="ti ti-table"></i> Compare All
+      </button>
+    </nav>
+    <div class="main" id="mainContent"></div>
+    <script>
+      /* ====================================================
+   DATA
+==================================================== */
+      const DATA = {
+        List: {
+          icon: "ti-list",
+          colorClass: "blue",
+          color: "var(--blue)",
+          colorBg: "var(--blue-bg)",
+          colorBorder: "var(--blue-border)",
+          colorGlow: "var(--blue-glow)",
+          desc: "Ordered collection with index-based access. Allows duplicates and preserves insertion order.",
+          badges: ["Ordered", "Indexed", "Duplicates OK"],
+          impls: {
+            ArrayList: {
+              icon: "ti-layout-grid",
+              vizType: "array",
+              desc: "Resizable array backed by Object[]. Best for random access and iteration.",
+              capacity: {
+                default: 10,
+                formula: "newCapacity = (oldCapacity * 3) / 2 + 1",
+                growth: "≈1.5×",
+              },
+              props: [
+                { k: "Order preserved", v: "Yes", c: "good" },
+                { k: "Duplicates", v: "Yes", c: "good" },
+                { k: "Null values", v: "Yes", c: "good" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Random access", v: "O(1)", c: "good" },
+                { k: "Backed by", v: "Object[]", c: "neutral" },
+              ],
+              complexity: [
+                { op: "add(e)", b: "O(1) amort.", w: "O(n) resize" },
+                { op: "get(i)", b: "O(1)", w: "O(1)" },
+                { op: "set(i,e)", b: "O(1)", w: "O(1)" },
+                { op: "remove(i)", b: "O(1)", w: "O(n)" },
+                { op: "contains(e)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "ArrayList uses a dynamic Object[] array. When elements exceed capacity, it creates a new array ~1.5× larger via System.arraycopy(). Random access is O(1) because arrays are contiguous in memory. Deletion shifts all subsequent elements left → O(n).",
+              javaCode: `<span class="kw">List</span>&lt;<span class="cls">String</span>&gt; list = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();\nlist.add(<span class="str">"London"</span>);         <span class="cmt">// O(1) amortized</span>\nlist.add(<span class="num">0</span>, <span class="str">"Big Ben"</span>);    <span class="cmt">// O(n) — shifts right</span>\n<span class="cls">String</span> s = list.get(<span class="num">1</span>);  <span class="cmt">// O(1) — direct index</span>\nlist.remove(<span class="num">0</span>);           <span class="cmt">// O(n) — shifts left</span>`,
+              ops: [
+                "add",
+                "set",
+                "get",
+                "remove",
+                "search",
+                "contains",
+                "size",
+                "clear",
+              ],
+            },
+            LinkedList: {
+              icon: "ti-link",
+              vizType: "linked",
+              desc: "Doubly-linked list of Nodes {prev, data, next}. Best for frequent insert/delete at ends.",
+              capacity: {
+                default: "No array",
+                formula: "Each Node is allocated separately on heap",
+                growth: "One node per element",
+              },
+              props: [
+                { k: "Order preserved", v: "Yes", c: "good" },
+                { k: "Duplicates", v: "Yes", c: "good" },
+                { k: "Null values", v: "Yes", c: "good" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Random access", v: "O(n)", c: "bad" },
+                { k: "Implements", v: "List + Deque", c: "neutral" },
+              ],
+              complexity: [
+                { op: "addFirst/Last", b: "O(1)", w: "O(1)" },
+                { op: "get(i)", b: "O(1)", w: "O(n)" },
+                { op: "remove(i)", b: "O(1)", w: "O(n)" },
+                { op: "contains(e)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "LinkedList stores each element in a Node {prev, data, next}. addFirst/addLast rewires only two pointers — O(1). get(i) must traverse from head or tail → O(n). No array resizing needed. Uses more memory per element (3 object references per node).",
+              javaCode: `<span class="kw">LinkedList</span>&lt;<span class="cls">String</span>&gt; ll = <span class="kw">new</span> <span class="cls">LinkedList</span>&lt;&gt;();\nll.addLast(<span class="str">"Thames"</span>);    <span class="cmt">// O(1) — rewire tail</span>\nll.addFirst(<span class="str">"Tower"</span>);   <span class="cmt">// O(1) — rewire head</span>\nll.get(<span class="num">1</span>);              <span class="cmt">// O(n) — traverse nodes</span>\nll.removeFirst();         <span class="cmt">// O(1) — unlink head</span>`,
+              ops: ["add", "remove", "get", "search", "size", "clear"],
+            },
+            Vector: {
+              icon: "ti-box",
+              vizType: "array",
+              desc: "Synchronized resizable array. Legacy thread-safe alternative to ArrayList.",
+              capacity: {
+                default: 10,
+                formula:
+                  "newCapacity = oldCapacity * 2  (or + capacityIncrement)",
+                growth: "2×",
+              },
+              props: [
+                { k: "Order preserved", v: "Yes", c: "good" },
+                { k: "Thread-safe", v: "Yes (synchronized)", c: "good" },
+                { k: "Growth factor", v: "2× default", c: "neutral" },
+                { k: "Performance", v: "Slower than ArrayList", c: "bad" },
+                { k: "Backed by", v: "Object[]", c: "neutral" },
+              ],
+              complexity: [
+                { op: "add(e)", b: "O(1) amort.", w: "O(n) resize" },
+                { op: "get(i)", b: "O(1)", w: "O(1)" },
+                { op: "remove(i)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "Vector is a synchronized ArrayList. All methods lock on the Vector object. Growth factor is 2× — wastes more memory than ArrayList's 1.5×. Use CopyOnWriteArrayList for modern thread-safe lists.",
+              javaCode: `<span class="kw">Vector</span>&lt;<span class="cls">String</span>&gt; v = <span class="kw">new</span> <span class="cls">Vector</span>&lt;&gt;();\nv.add(<span class="str">"London"</span>);       <span class="cmt">// synchronized — O(1)</span>\nv.get(<span class="num">0</span>);             <span class="cmt">// synchronized — O(1)</span>\n<span class="cmt">// Modern alternative:</span>\n<span class="kw">List</span>&lt;<span class="cls">String</span>&gt; safe = <span class="cls">Collections</span>.synchronizedList(<span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;());`,
+              ops: ["add", "remove", "get", "size", "clear"],
+            },
+            Stack: {
+              icon: "ti-stack-2",
+              vizType: "stack",
+              desc: "LIFO stack extending Vector. Classic push/pop/peek operations.",
+              capacity: {
+                default: 10,
+                formula: "Inherits from Vector: newCapacity = oldCapacity * 2",
+                growth: "2× (from Vector)",
+              },
+              props: [
+                { k: "Order", v: "LIFO", c: "neutral" },
+                { k: "Thread-safe", v: "Yes (extends Vector)", c: "good" },
+                { k: "Extends", v: "Vector", c: "neutral" },
+                { k: "Modern alt.", v: "ArrayDeque", c: "warn" },
+              ],
+              complexity: [
+                { op: "push(e)", b: "O(1)", w: "O(1)" },
+                { op: "pop()", b: "O(1)", w: "O(1)" },
+                { op: "peek()", b: "O(1)", w: "O(1)" },
+                { op: "search(e)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "Stack extends Vector, adding push(), pop(), peek(), empty(), search(). Last-In-First-Out: push adds to top, pop removes from top. Internally push delegates to addElement(), pop calls removeElementAt(size-1). For modern code, prefer ArrayDeque.",
+              javaCode: `<span class="kw">Stack</span>&lt;<span class="cls">String</span>&gt; stack = <span class="kw">new</span> <span class="cls">Stack</span>&lt;&gt;();\nstack.push(<span class="str">"Page1"</span>);    <span class="cmt">// O(1) — add to top</span>\nstack.push(<span class="str">"Page2"</span>);\n<span class="cls">String</span> top = stack.peek(); <span class="cmt">// O(1) — view top</span>\nstack.pop();              <span class="cmt">// O(1) — remove top</span>\n<span class="cmt">// Prefer: Deque&lt;String&gt; deque = new ArrayDeque&lt;&gt;();</span>`,
+              ops: ["add", "remove", "size", "clear"],
+            },
+          },
+        },
+        Set: {
+          icon: "ti-circles",
+          colorClass: "purple",
+          color: "var(--purple)",
+          colorBg: "var(--purple-bg)",
+          colorBorder: "var(--purple-border)",
+          colorGlow: "var(--purple-glow)",
+          desc: "No duplicate elements allowed. Mathematical set semantics backed by Map internals.",
+          badges: ["No Duplicates", "Hash-backed", "Unique only"],
+          impls: {
+            HashSet: {
+              icon: "ti-hash",
+              vizType: "hashset",
+              desc: "Hash table backed set. O(1) average for add/remove/contains. No order guarantee.",
+              capacity: {
+                default: 16,
+                formula: "newCapacity = oldCapacity * 2  (load factor 0.75)",
+                growth: "2× at 75% full",
+              },
+              props: [
+                { k: "Order", v: "None (unordered)", c: "warn" },
+                { k: "Duplicates", v: "Not allowed", c: "good" },
+                { k: "Null values", v: "1 allowed", c: "neutral" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Backed by", v: "HashMap", c: "neutral" },
+              ],
+              complexity: [
+                { op: "add(e)", b: "O(1)", w: "O(n)" },
+                { op: "remove(e)", b: "O(1)", w: "O(n)" },
+                { op: "contains(e)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "HashSet is backed by a HashMap<E,Object> where each element is a key mapping to a dummy PRESENT object. hashCode() determines bucket, equals() resolves collisions. Duplicate check is O(1) average. Load factor 0.75 triggers resize at 75% capacity.",
+              javaCode: `<span class="kw">Set</span>&lt;<span class="cls">String</span>&gt; set = <span class="kw">new</span> <span class="cls">HashSet</span>&lt;&gt;();\nset.add(<span class="str">"London"</span>);     <span class="cmt">// O(1) — hash lookup</span>\nset.add(<span class="str">"London"</span>);     <span class="cmt">// ignored — duplicate</span>\nset.contains(<span class="str">"Paris"</span>); <span class="cmt">// O(1) — hash lookup</span>\nset.remove(<span class="str">"London"</span>);  <span class="cmt">// O(1) — hash lookup</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+            LinkedHashSet: {
+              icon: "ti-link",
+              vizType: "linkedhashset",
+              desc: "HashSet with insertion-order doubly-linked list. Predictable iteration order.",
+              capacity: {
+                default: 16,
+                formula: "newCapacity = oldCapacity * 2  (load factor 0.75)",
+                growth: "2× at 75% full",
+              },
+              props: [
+                { k: "Order", v: "Insertion order", c: "good" },
+                { k: "Duplicates", v: "Not allowed", c: "good" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Backed by", v: "LinkedHashMap", c: "neutral" },
+              ],
+              complexity: [
+                { op: "add(e)", b: "O(1)", w: "O(n)" },
+                { op: "remove(e)", b: "O(1)", w: "O(n)" },
+                { op: "contains(e)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "LinkedHashSet extends HashSet and is backed by LinkedHashMap. It maintains a doubly-linked list through all entries in insertion order. Costs slightly more memory than HashSet but gives predictable iteration order. All operations remain O(1) average.",
+              javaCode: `<span class="kw">Set</span>&lt;<span class="cls">String</span>&gt; lhs = <span class="kw">new</span> <span class="cls">LinkedHashSet</span>&lt;&gt;();\nlhs.add(<span class="str">"Thames"</span>);  <span class="cmt">// insertion order kept</span>\nlhs.add(<span class="str">"Tower"</span>);\nlhs.add(<span class="str">"Thames"</span>);  <span class="cmt">// ignored — duplicate</span>\n<span class="cmt">// Iteration: Thames → Tower (insertion order)</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+            TreeSet: {
+              icon: "ti-binary-tree",
+              vizType: "bst",
+              desc: "Red-Black tree backed sorted set. Elements always in natural/comparator order.",
+              capacity: {
+                default: "N/A",
+                formula: "Tree grows one node per element — no pre-allocation",
+                growth: "O(log n) per insert",
+              },
+              props: [
+                { k: "Order", v: "Sorted (natural/comparator)", c: "good" },
+                { k: "Duplicates", v: "Not allowed", c: "good" },
+                { k: "Null values", v: "Not allowed", c: "bad" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Backed by", v: "TreeMap (Red-Black tree)", c: "neutral" },
+              ],
+              complexity: [
+                { op: "add(e)", b: "O(log n)", w: "O(log n)" },
+                { op: "remove(e)", b: "O(log n)", w: "O(log n)" },
+                { op: "contains(e)", b: "O(log n)", w: "O(log n)" },
+                { op: "first()/last()", b: "O(log n)", w: "O(log n)" },
+              ],
+              howItWorks:
+                "TreeSet is backed by TreeMap which uses a Red-Black tree — a self-balancing BST. Insertion traverses the tree comparing elements, then rebalances (rotations, recoloring) if needed. All operations O(log n). Implements NavigableSet: first(), last(), floor(), ceiling().",
+              javaCode: `<span class="kw">Set</span>&lt;<span class="cls">Integer</span>&gt; ts = <span class="kw">new</span> <span class="cls">TreeSet</span>&lt;&gt;();\nts.add(<span class="num">50</span>); ts.add(<span class="num">20</span>); ts.add(<span class="num">80</span>); <span class="cmt">// auto-sorted</span>\nts.first();  <span class="cmt">// 20 — O(log n)</span>\nts.last();   <span class="cmt">// 80 — O(log n)</span>\nts.floor(<span class="num">55</span>);   <span class="cmt">// 50 — greatest ≤ 55</span>\nts.ceiling(<span class="num">55</span>); <span class="cmt">// 80 — smallest ≥ 55</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+          },
+        },
+        Queue: {
+          icon: "ti-arrow-right-bar",
+          colorClass: "teal",
+          color: "var(--teal)",
+          colorBg: "var(--teal-bg)",
+          colorBorder: "var(--teal-border)",
+          colorGlow: "var(--teal-glow)",
+          desc: "FIFO / priority-based structure. Insert at rear, remove from front.",
+          badges: ["FIFO", "Priority", "Double-ended"],
+          impls: {
+            PriorityQueue: {
+              icon: "ti-sort-ascending",
+              vizType: "pqueue",
+              desc: "Min-heap. Elements dequeue in natural/comparator priority order — smallest first.",
+              capacity: {
+                default: 11,
+                formula:
+                  "newCapacity = oldCapacity * 2  (if size < 64) else * 1.5",
+                growth: "2× or 1.5×",
+              },
+              props: [
+                { k: "Order", v: "Priority (min first)", c: "good" },
+                { k: "Duplicates", v: "Allowed", c: "good" },
+                { k: "Null values", v: "Not allowed", c: "bad" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Backed by", v: "Object[] (binary heap)", c: "neutral" },
+              ],
+              complexity: [
+                { op: "offer(e)", b: "O(log n)", w: "O(log n)" },
+                { op: "poll()", b: "O(log n)", w: "O(log n)" },
+                { op: "peek()", b: "O(1)", w: "O(1)" },
+                { op: "contains(e)", b: "O(n)", w: "O(n)" },
+              ],
+              howItWorks:
+                "PriorityQueue uses a binary min-heap stored in an array. The smallest element is always at index 0 (peek). offer() appends at end and sifts up — O(log n). poll() removes root, moves last to root, sifts down — O(log n). Parent of i is at (i-1)/2; children at 2i+1 and 2i+2.",
+              javaCode: `<span class="kw">PriorityQueue</span>&lt;<span class="cls">Integer</span>&gt; pq = <span class="kw">new</span> <span class="cls">PriorityQueue</span>&lt;&gt;();\npq.offer(<span class="num">5</span>); pq.offer(<span class="num">1</span>); pq.offer(<span class="num">3</span>);\npq.peek();   <span class="cmt">// 1 — minimum, O(1)</span>\npq.poll();   <span class="cmt">// removes 1, reheapifies O(log n)</span>\n<span class="cmt">// Max-heap: new PriorityQueue&lt;&gt;(Collections.reverseOrder())</span>`,
+              ops: ["add", "remove", "size", "clear"],
+            },
+            ArrayDeque: {
+              icon: "ti-arrows-exchange",
+              vizType: "deque",
+              desc: "Circular-array double-ended queue. Faster than LinkedList for stack/queue use.",
+              capacity: {
+                default: 16,
+                formula: "newCapacity = oldCapacity * 2",
+                growth: "2×",
+              },
+              props: [
+                { k: "Order", v: "FIFO (or LIFO as stack)", c: "neutral" },
+                { k: "Null values", v: "Not allowed", c: "bad" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Both-end ops", v: "O(1)", c: "good" },
+                { k: "Preferred over", v: "Stack & LinkedList", c: "neutral" },
+              ],
+              complexity: [
+                { op: "offerFirst/Last", b: "O(1)", w: "O(n) resize" },
+                { op: "pollFirst/Last", b: "O(1)", w: "O(1)" },
+                { op: "peekFirst/Last", b: "O(1)", w: "O(1)" },
+              ],
+              howItWorks:
+                "ArrayDeque uses a circular resizable array with head and tail indices. Wraps around when either index hits an end — no shifting needed. Both-end operations are O(1) amortized. Resizes (doubles) when full. Preferred over LinkedList (no node allocation overhead) and Stack (not synchronized).",
+              javaCode: `<span class="kw">Deque</span>&lt;<span class="cls">String</span>&gt; dq = <span class="kw">new</span> <span class="cls">ArrayDeque</span>&lt;&gt;();\ndq.offerLast(<span class="str">"Job1"</span>);   <span class="cmt">// add to tail — O(1)</span>\ndq.offerFirst(<span class="str">"Urgent"</span>); <span class="cmt">// add to head — O(1)</span>\ndq.peekFirst();           <span class="cmt">// view head — O(1)</span>\ndq.pollFirst();           <span class="cmt">// remove head — O(1)</span>`,
+              ops: ["add", "remove", "size", "clear"],
+            },
+          },
+        },
+        Map: {
+          icon: "ti-map",
+          colorClass: "orange",
+          color: "var(--orange)",
+          colorBg: "var(--orange-bg)",
+          colorBorder: "var(--orange-border)",
+          colorGlow: "var(--orange-glow)",
+          desc: "Key→value pairs. Unique keys, values may duplicate. Not part of Collection hierarchy.",
+          badges: ["Key-Value", "Unique Keys", "Fast Lookup"],
+          impls: {
+            HashMap: {
+              icon: "ti-hash",
+              vizType: "hashmap",
+              desc: "Hash table Map. O(1) average put/get. No order guarantee.",
+              capacity: {
+                default: 16,
+                formula: "newCapacity = oldCapacity * 2  (load factor: 0.75)",
+                growth: "2×",
+              },
+              props: [
+                { k: "Order", v: "None", c: "warn" },
+                { k: "Null keys", v: "1 allowed", c: "neutral" },
+                { k: "Null values", v: "Allowed", c: "good" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Default load factor", v: "0.75", c: "neutral" },
+                { k: "Bucket→tree threshold", v: ">8 entries", c: "neutral" },
+              ],
+              complexity: [
+                { op: "put(k,v)", b: "O(1)", w: "O(n)" },
+                { op: "get(k)", b: "O(1)", w: "O(n)" },
+                { op: "remove(k)", b: "O(1)", w: "O(n)" },
+                { op: "containsKey(k)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "HashMap uses an array of buckets. bucket = hash(key) & (capacity-1). Collisions form a linked list; if bucket grows > 8 entries, Java 8+ converts it to a Red-Black tree for O(log n) worst case. Resizes (doubles) when size > capacity × loadFactor (0.75).",
+              javaCode: `<span class="kw">Map</span>&lt;<span class="cls">String</span>,<span class="cls">Integer</span>&gt; map = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();\nmap.put(<span class="str">"London"</span>, <span class="num">850</span>);   <span class="cmt">// O(1) avg</span>\nmap.get(<span class="str">"London"</span>);        <span class="cmt">// 850 — O(1) avg</span>\nmap.getOrDefault(<span class="str">"Paris"</span>, <span class="num">0</span>); <span class="cmt">// 0</span>\nmap.containsKey(<span class="str">"London"</span>);  <span class="cmt">// true — O(1) avg</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+            LinkedHashMap: {
+              icon: "ti-link",
+              vizType: "hashmap",
+              desc: "HashMap with insertion-order doubly-linked list. Predictable iteration.",
+              capacity: {
+                default: 16,
+                formula: "newCapacity = oldCapacity * 2  (load factor: 0.75)",
+                growth: "2×",
+              },
+              props: [
+                { k: "Order", v: "Insertion order", c: "good" },
+                { k: "Null keys", v: "1 allowed", c: "neutral" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                {
+                  k: "LRU cache mode",
+                  v: "Supported (accessOrder)",
+                  c: "good",
+                },
+              ],
+              complexity: [
+                { op: "put(k,v)", b: "O(1)", w: "O(n)" },
+                { op: "get(k)", b: "O(1)", w: "O(n)" },
+                { op: "remove(k)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "LinkedHashMap extends HashMap and maintains a doubly-linked list of all entries in insertion order (or access order if configured). Can be used as an LRU cache by overriding removeEldestEntry(). Slightly more memory per entry than HashMap.",
+              javaCode: `<span class="kw">Map</span>&lt;<span class="cls">String</span>,<span class="cls">String</span>&gt; lhm = <span class="kw">new</span> <span class="cls">LinkedHashMap</span>&lt;&gt;();\nlhm.put(<span class="str">"Mon"</span>, <span class="str">"Monday"</span>);\nlhm.put(<span class="str">"Tue"</span>, <span class="str">"Tuesday"</span>);\n<span class="cmt">// Iteration: Mon → Tue (insertion order)</span>\n<span class="cmt">// LRU cache: new LinkedHashMap&lt;&gt;(16, 0.75f, true)</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+            TreeMap: {
+              icon: "ti-binary-tree",
+              vizType: "treemap",
+              desc: "Red-Black tree Map. Keys always in sorted order.",
+              capacity: {
+                default: "N/A",
+                formula:
+                  "Tree grows one node per entry — no array pre-allocation",
+                growth: "O(log n) per insert",
+              },
+              props: [
+                { k: "Order", v: "Sorted (keys)", c: "good" },
+                { k: "Null keys", v: "Not allowed", c: "bad" },
+                { k: "Thread-safe", v: "No", c: "bad" },
+                { k: "Implements", v: "NavigableMap", c: "neutral" },
+                { k: "Backed by", v: "Red-Black tree", c: "neutral" },
+              ],
+              complexity: [
+                { op: "put(k,v)", b: "O(log n)", w: "O(log n)" },
+                { op: "get(k)", b: "O(log n)", w: "O(log n)" },
+                { op: "remove(k)", b: "O(log n)", w: "O(log n)" },
+                { op: "firstKey()/lastKey()", b: "O(log n)", w: "O(log n)" },
+              ],
+              howItWorks:
+                "TreeMap uses a Red-Black tree (self-balancing BST). Keys are always sorted by natural order or a provided Comparator. Implements NavigableMap: firstKey(), lastKey(), floorKey(), ceilingKey(), subMap(), headMap(), tailMap(). All operations are O(log n).",
+              javaCode: `<span class="kw">TreeMap</span>&lt;<span class="cls">String</span>,<span class="cls">Integer</span>&gt; tm = <span class="kw">new</span> <span class="cls">TreeMap</span>&lt;&gt;();\ntm.put(<span class="str">"London"</span>, <span class="num">850</span>); tm.put(<span class="str">"Bristol"</span>, <span class="num">680</span>);\ntm.firstKey();    <span class="cmt">// "Bristol" — O(log n)</span>\ntm.lastKey();     <span class="cmt">// "London" — O(log n)</span>\ntm.subMap(<span class="str">"B"</span>, <span class="str">"M"</span>); <span class="cmt">// keys B..M (exclusive)</span>`,
+              ops: ["add", "remove", "search", "size", "clear"],
+            },
+            Hashtable: {
+              icon: "ti-table",
+              vizType: "hashmap",
+              desc: "Legacy synchronized Map from Java 1.0. All methods synchronized.",
+              capacity: {
+                default: 11,
+                formula: "newCapacity = oldCapacity * 2 + 1",
+                growth: "2×+1",
+              },
+              props: [
+                { k: "Thread-safe", v: "Yes (all methods)", c: "good" },
+                { k: "Null keys", v: "Not allowed", c: "bad" },
+                { k: "Null values", v: "Not allowed", c: "bad" },
+                { k: "Order", v: "None", c: "warn" },
+                { k: "Modern alt.", v: "ConcurrentHashMap", c: "warn" },
+              ],
+              complexity: [
+                { op: "put(k,v)", b: "O(1)", w: "O(n)" },
+                { op: "get(k)", b: "O(1)", w: "O(n)" },
+              ],
+              howItWorks:
+                "Hashtable is the legacy synchronized Map from Java 1.0. Every method synchronizes on the Hashtable object, creating a bottleneck. Does not allow null keys or values. Prefer ConcurrentHashMap which uses segment-level locking for better concurrency.",
+              javaCode: `<span class="kw">Hashtable</span>&lt;<span class="cls">String</span>,<span class="cls">String</span>&gt; ht = <span class="kw">new</span> <span class="cls">Hashtable</span>&lt;&gt;();\nht.put(<span class="str">"key"</span>, <span class="str">"value"</span>); <span class="cmt">// synchronized</span>\n<span class="cmt">// ht.put(null, "x") → NullPointerException!</span>\n<span class="cmt">// Modern alternative:</span>\n<span class="kw">Map</span>&lt;<span class="cls">String</span>,<span class="cls">String</span>&gt; chm = <span class="kw">new</span> <span class="cls">ConcurrentHashMap</span>&lt;&gt;();`,
+              ops: ["add", "remove", "size", "clear"],
+            },
+          },
+        },
+      };
+
+      /* ====================================================
+   STATE
+==================================================== */
+      let view = "home";
+      let curCat = null,
+        curImpl = null;
+      let VS = {};
+      let logData = { msg: "Ready.", type: "info" };
+
+      function resetVS(type) {
+        VS = {
+          highlight: -1,
+          removeAnim: -1,
+          searchHit: -1,
+          highlightKey: null,
+          dupReject: false,
+          resized: false,
+          oldCap: 0,
+        };
+        if (type === "array" || type === "stack") {
+          VS.items = [];
+          VS.capacity = 10;
+        } else if (type === "linked") {
+          VS.items = [];
+        } else if (type === "hashset" || type === "linkedhashset") {
+          VS.items = [];
+        } else if (type === "bst" || type === "treemap") {
+          VS.items = [];
+        } else if (type === "hashmap") {
+          VS.buckets = Array.from({ length: 8 }, () => ({}));
+        } else if (type === "pqueue") {
+          VS.heap = [];
+        } else if (type === "deque") {
+          VS.items = [];
+          VS.capacity = 16;
+        }
+        VS.mapEntries = [];
+      }
+      function setLog(msg, type) {
+        logData = { msg, type: type || "info" };
+      }
+      function logHTML() {
+        const icon =
+          logData.type === "ok"
+            ? "ti-circle-check log-ok"
+            : logData.type === "err"
+              ? "ti-alert-circle log-err"
+              : "ti-info-circle log-info";
+        return `<i class="ti ${icon}"></i>${logData.msg}`;
+      }
+      function complexClass(s) {
+        if (s && s.startsWith("O(1)")) return "o1";
+        if (s && s.includes("log")) return "ologn";
+        return "on";
+      }
+      function updateViz() {
+        const va = document.getElementById("vizArea");
+        const lg = document.getElementById("opLog");
+        if (va) va.innerHTML = getVizHTML(DATA[curCat].impls[curImpl].vizType);
+        if (lg) lg.innerHTML = logHTML();
+      }
+      function updateBreadcrumb() {
+        const bc = document.getElementById("breadcrumb");
+        const btn = document.getElementById("globalCompareBtn");
+        if (!curCat) {
+          bc.innerHTML = "";
+          if (btn) btn.style.display = "none";
+          return;
+        }
+        let h = `<span style="cursor:pointer;color:var(--text2)" onclick="goHome()">${curCat}</span>`;
+        if (curImpl)
+          h += `<i class="ti ti-chevron-right" style="font-size:12px"></i><span class="crumb-active">${curImpl}</span>`;
+        bc.innerHTML = h;
+        if (btn) btn.style.display = "flex";
+      }
+
+      /* ====================================================
+   PER-TYPE HIERARCHY SVGs
+==================================================== */
+      function hierSVG_List(hl) {
+        const hc = (n) => (hl === n ? "#2ecc7a" : "#8a96b8");
+        const hs = (n) => (hl === n ? "#0e5530" : "#1f2940");
+        const hf = (n) => (hl === n ? "#041a10" : "#0d1018");
+        return `<div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+    <defs><marker id="aL" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+    <rect x="205" y="6" width="120" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Iterable&lt;E&gt;</text>
+    <rect x="192" y="55" width="146" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Collection&lt;E&gt;</text>
+    <line x1="265" y1="36" x2="265" y2="55" stroke="#1a3870" stroke-width="1.5" marker-end="url(#aL)"/>
+    <rect x="192" y="104" width="146" height="30" rx="7" fill="#041a10" stroke="#0e5530" stroke-width="1.5"/>
+    <text x="265" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#2ecc7a" font-family="Inter,sans-serif">List&lt;E&gt;</text>
+    <line x1="265" y1="85" x2="265" y2="104" stroke="#0e5530" stroke-width="1.5" marker-end="url(#aL)"/>
+    <rect x="140" y="162" width="148" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+    <text x="214" y="179" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractList&lt;E&gt;</text>
+    <line x1="265" y1="134" x2="214" y2="162" stroke="#1f2940" stroke-width="1.2"/>
+    <rect x="315" y="162" width="215" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+    <text x="422" y="179" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractSequentialList&lt;E&gt;</text>
+    <line x1="265" y1="134" x2="422" y2="162" stroke="#1f2940" stroke-width="1.2"/>
+    <rect x="14" y="218" width="104" height="28" rx="6" fill="${hf("ArrayList")}" stroke="${hs("ArrayList")}" stroke-width="${hl === "ArrayList" ? 2 : 1}"/>
+    <text x="66" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("ArrayList")}" font-family="Inter,sans-serif">ArrayList</text>
+    <line x1="214" y1="188" x2="66" y2="218" stroke="${hl === "ArrayList" ? "#0e5530" : "#1f2940"}" stroke-width="${hl === "ArrayList" ? 1.5 : 1}"/>
+    <rect x="130" y="218" width="88" height="28" rx="6" fill="${hf("Vector")}" stroke="${hs("Vector")}" stroke-width="${hl === "Vector" ? 2 : 1}"/>
+    <text x="174" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("Vector")}" font-family="Inter,sans-serif">Vector</text>
+    <line x1="214" y1="188" x2="174" y2="218" stroke="${hl === "Vector" ? "#0e5530" : "#1f2940"}" stroke-width="${hl === "Vector" ? 1.5 : 1}"/>
+    <rect x="130" y="272" width="88" height="28" rx="6" fill="${hf("Stack")}" stroke="${hs("Stack")}" stroke-width="${hl === "Stack" ? 2 : 1}"/>
+    <text x="174" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("Stack")}" font-family="Inter,sans-serif">Stack</text>
+    <line x1="174" y1="246" x2="174" y2="272" stroke="${hl === "Stack" ? "#0e5530" : "#1f2940"}" stroke-width="${hl === "Stack" ? 1.5 : 1}"/>
+    <rect x="352" y="218" width="118" height="28" rx="6" fill="${hf("LinkedList")}" stroke="${hs("LinkedList")}" stroke-width="${hl === "LinkedList" ? 2 : 1}"/>
+    <text x="411" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("LinkedList")}" font-family="Inter,sans-serif">LinkedList</text>
+    <line x1="422" y1="188" x2="411" y2="218" stroke="${hl === "LinkedList" ? "#0e5530" : "#1f2940"}" stroke-width="${hl === "LinkedList" ? 1.5 : 1}"/>
+    <text x="411" y="260" text-anchor="middle" font-size="9" fill="#4e5d84" font-family="Inter,sans-serif">also implements Deque</text>
+  </svg></div>`;
+      }
+      function hierSVG_Set(hl) {
+        const hc = (n) => (hl === n ? "#9b6cf7" : "#8a96b8");
+        const hs = (n) => (hl === n ? "#3d1f8a" : "#1f2940");
+        const hf = (n) => (hl === n ? "#120a28" : "#0d1018");
+        return `<div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+    <defs><marker id="aS" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+    <rect x="205" y="6" width="120" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Iterable&lt;E&gt;</text>
+    <rect x="192" y="55" width="146" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Collection&lt;E&gt;</text>
+    <line x1="265" y1="36" x2="265" y2="55" stroke="#1a3870" stroke-width="1.5" marker-end="url(#aS)"/>
+    <rect x="192" y="104" width="146" height="30" rx="7" fill="#120a28" stroke="#3d1f8a" stroke-width="1.5"/>
+    <text x="265" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#9b6cf7" font-family="Inter,sans-serif">Set&lt;E&gt;</text>
+    <line x1="265" y1="85" x2="265" y2="104" stroke="#3d1f8a" stroke-width="1.5" marker-end="url(#aS)"/>
+    <rect x="172" y="162" width="185" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+    <text x="264" y="179" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractSet&lt;E&gt;</text>
+    <line x1="265" y1="134" x2="264" y2="162" stroke="#1f2940" stroke-width="1.2"/>
+    <rect x="380" y="104" width="116" height="30" rx="7" fill="#120a28" stroke="#3d1f8a" stroke-width="1"/>
+    <text x="438" y="123" text-anchor="middle" font-size="11" font-weight="600" fill="#9b6cf7" font-family="Inter,sans-serif">SortedSet&lt;E&gt;</text>
+    <line x1="338" y1="119" x2="380" y2="119" stroke="#3d1f8a" stroke-width="1" stroke-dasharray="4,2"/>
+    <rect x="374" y="155" width="128" height="26" rx="6" fill="#120a28" stroke="#3d1f8a" stroke-width="1"/>
+    <text x="438" y="172" text-anchor="middle" font-size="11" fill="#9b6cf7" font-family="Inter,sans-serif">NavigableSet&lt;E&gt;</text>
+    <line x1="438" y1="134" x2="438" y2="155" stroke="#3d1f8a" stroke-width="1"/>
+    <rect x="24" y="220" width="106" height="28" rx="6" fill="${hf("HashSet")}" stroke="${hs("HashSet")}" stroke-width="${hl === "HashSet" ? 2 : 1}"/>
+    <text x="77" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("HashSet")}" font-family="Inter,sans-serif">HashSet</text>
+    <line x1="264" y1="188" x2="77" y2="220" stroke="${hl === "HashSet" ? "#3d1f8a" : "#1f2940"}" stroke-width="${hl === "HashSet" ? 1.5 : 1}"/>
+    <rect x="8" y="275" width="148" height="28" rx="6" fill="${hf("LinkedHashSet")}" stroke="${hs("LinkedHashSet")}" stroke-width="${hl === "LinkedHashSet" ? 2 : 1}"/>
+    <text x="82" y="293" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("LinkedHashSet")}" font-family="Inter,sans-serif">LinkedHashSet</text>
+    <line x1="77" y1="248" x2="82" y2="275" stroke="${hl === "LinkedHashSet" ? "#3d1f8a" : "#1f2940"}" stroke-width="${hl === "LinkedHashSet" ? 1.5 : 1}"/>
+    <rect x="376" y="210" width="118" height="28" rx="6" fill="${hf("TreeSet")}" stroke="${hs("TreeSet")}" stroke-width="${hl === "TreeSet" ? 2 : 1}"/>
+    <text x="435" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("TreeSet")}" font-family="Inter,sans-serif">TreeSet</text>
+    <line x1="438" y1="181" x2="435" y2="210" stroke="${hl === "TreeSet" ? "#3d1f8a" : "#1f2940"}" stroke-width="${hl === "TreeSet" ? 1.5 : 1}"/>
+  </svg></div>`;
+      }
+      function hierSVG_Queue(hl) {
+        const hc = (n) => (hl === n ? "#2dcbb0" : "#8a96b8");
+        const hs = (n) => (hl === n ? "#0d5548" : "#1f2940");
+        const hf = (n) => (hl === n ? "#041a16" : "#0d1018");
+        return `<div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+    <defs><marker id="aQ" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+    <rect x="205" y="6" width="120" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Iterable&lt;E&gt;</text>
+    <rect x="192" y="55" width="146" height="30" rx="7" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+    <text x="265" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Collection&lt;E&gt;</text>
+    <line x1="265" y1="36" x2="265" y2="55" stroke="#1a3870" stroke-width="1.5" marker-end="url(#aQ)"/>
+    <rect x="120" y="104" width="118" height="30" rx="7" fill="#041a16" stroke="#0d5548" stroke-width="1.5"/>
+    <text x="179" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#2dcbb0" font-family="Inter,sans-serif">Queue&lt;E&gt;</text>
+    <line x1="265" y1="85" x2="179" y2="104" stroke="#0d5548" stroke-width="1.5" marker-end="url(#aQ)"/>
+    <rect x="295" y="104" width="118" height="30" rx="7" fill="#041a16" stroke="#0d5548" stroke-width="1.5"/>
+    <text x="354" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#2dcbb0" font-family="Inter,sans-serif">Deque&lt;E&gt;</text>
+    <line x1="265" y1="85" x2="354" y2="104" stroke="#0d5548" stroke-width="1.5" marker-end="url(#aQ)"/>
+    <rect x="88" y="162" width="182" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+    <text x="179" y="179" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractQueue&lt;E&gt;</text>
+    <line x1="179" y1="134" x2="179" y2="162" stroke="#1f2940" stroke-width="1.2"/>
+    <rect x="20" y="220" width="148" height="28" rx="6" fill="${hf("PriorityQueue")}" stroke="${hs("PriorityQueue")}" stroke-width="${hl === "PriorityQueue" ? 2 : 1}"/>
+    <text x="94" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("PriorityQueue")}" font-family="Inter,sans-serif">PriorityQueue</text>
+    <line x1="179" y1="188" x2="94" y2="220" stroke="${hl === "PriorityQueue" ? "#0d5548" : "#1f2940"}" stroke-width="${hl === "PriorityQueue" ? 1.5 : 1}"/>
+    <rect x="294" y="162" width="128" height="28" rx="6" fill="${hf("ArrayDeque")}" stroke="${hs("ArrayDeque")}" stroke-width="${hl === "ArrayDeque" ? 2 : 1}"/>
+    <text x="358" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("ArrayDeque")}" font-family="Inter,sans-serif">ArrayDeque</text>
+    <line x1="354" y1="134" x2="358" y2="162" stroke="${hl === "ArrayDeque" ? "#0d5548" : "#1f2940"}" stroke-width="${hl === "ArrayDeque" ? 1.5 : 1}"/>
+    <rect x="288" y="216" width="200" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+    <text x="388" y="234" text-anchor="middle" font-size="10" fill="#4e5d84" font-family="Inter,sans-serif">LinkedList (implements List+Deque)</text>
+    <line x1="358" y1="190" x2="388" y2="216" stroke="#1f2940" stroke-width="1" stroke-dasharray="3,2"/>
+  </svg></div>`;
+      }
+      function hierSVG_Map(hl) {
+        const hc = (n) => (hl === n ? "#f07d3e" : "#8a96b8");
+        const hs = (n) => (hl === n ? "#6b3010" : "#1f2940");
+        const hf = (n) => (hl === n ? "#200d00" : "#0d1018");
+        return `<div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 580 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px">
+    <defs><marker id="aM" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+    <rect x="205" y="6" width="140" height="30" rx="7" fill="#200d00" stroke="#6b3010" stroke-width="1.5"/>
+    <text x="275" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#f07d3e" font-family="Inter,sans-serif">Map&lt;K,V&gt;</text>
+    <rect x="188" y="62" width="174" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+    <text x="275" y="79" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractMap&lt;K,V&gt;</text>
+    <line x1="275" y1="36" x2="275" y2="62" stroke="#6b3010" stroke-width="1.5" marker-end="url(#aM)"/>
+    <rect x="406" y="6" width="130" height="30" rx="7" fill="#200d00" stroke="#6b3010" stroke-width="1"/>
+    <text x="471" y="25" text-anchor="middle" font-size="11" font-weight="600" fill="#f07d3e" font-family="Inter,sans-serif">SortedMap&lt;K,V&gt;</text>
+    <line x1="362" y1="21" x2="406" y2="21" stroke="#6b3010" stroke-width="1" stroke-dasharray="4,2"/>
+    <rect x="400" y="57" width="142" height="26" rx="6" fill="#200d00" stroke="#6b3010" stroke-width="1"/>
+    <text x="471" y="74" text-anchor="middle" font-size="11" fill="#f07d3e" font-family="Inter,sans-serif">NavigableMap&lt;K,V&gt;</text>
+    <line x1="471" y1="36" x2="471" y2="57" stroke="#6b3010" stroke-width="1"/>
+    <rect x="8" y="122" width="110" height="28" rx="6" fill="${hf("HashMap")}" stroke="${hs("HashMap")}" stroke-width="${hl === "HashMap" ? 2 : 1}"/>
+    <text x="63" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("HashMap")}" font-family="Inter,sans-serif">HashMap</text>
+    <line x1="275" y1="88" x2="63" y2="122" stroke="${hl === "HashMap" ? "#6b3010" : "#1f2940"}" stroke-width="${hl === "HashMap" ? 1.5 : 1}"/>
+    <rect x="8" y="176" width="146" height="28" rx="6" fill="${hf("LinkedHashMap")}" stroke="${hs("LinkedHashMap")}" stroke-width="${hl === "LinkedHashMap" ? 2 : 1}"/>
+    <text x="81" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("LinkedHashMap")}" font-family="Inter,sans-serif">LinkedHashMap</text>
+    <line x1="63" y1="150" x2="81" y2="176" stroke="${hl === "LinkedHashMap" ? "#6b3010" : "#1f2940"}" stroke-width="${hl === "LinkedHashMap" ? 1.5 : 1}"/>
+    <rect x="148" y="122" width="112" height="28" rx="6" fill="${hf("Hashtable")}" stroke="${hs("Hashtable")}" stroke-width="${hl === "Hashtable" ? 2 : 1}"/>
+    <text x="204" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("Hashtable")}" font-family="Inter,sans-serif">Hashtable</text>
+    <line x1="275" y1="88" x2="204" y2="122" stroke="${hl === "Hashtable" ? "#6b3010" : "#1f2940"}" stroke-width="${hl === "Hashtable" ? 1.5 : 1}"/>
+    <text x="204" y="162" text-anchor="middle" font-size="9" fill="#4e5d84" font-family="Inter,sans-serif">legacy / synchronized</text>
+    <rect x="418" y="116" width="110" height="28" rx="6" fill="${hf("TreeMap")}" stroke="${hs("TreeMap")}" stroke-width="${hl === "TreeMap" ? 2 : 1}"/>
+    <text x="473" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="${hc("TreeMap")}" font-family="Inter,sans-serif">TreeMap</text>
+    <line x1="471" y1="83" x2="473" y2="116" stroke="${hl === "TreeMap" ? "#6b3010" : "#1f2940"}" stroke-width="${hl === "TreeMap" ? 1.5 : 1}"/>
+  </svg></div>`;
+      }
+      function hierSVGForCat(cat, impl) {
+        if (cat === "List") return hierSVG_List(impl);
+        if (cat === "Set") return hierSVG_Set(impl);
+        if (cat === "Queue") return hierSVG_Queue(impl);
+        if (cat === "Map") return hierSVG_Map(impl);
+        return "";
+      }
+
+      /* ====================================================
+   VIZ RENDERERS
+==================================================== */
+      function simpleHash(key, size) {
+        let h = 0;
+        for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) % size;
+        return Math.abs(h) % size;
+      }
+      function heapSiftUp(heap, i) {
+        while (i > 0) {
+          const p = Math.floor((i - 1) / 2);
+          if (Number(heap[p]) <= Number(heap[i])) break;
+          [heap[p], heap[i]] = [heap[i], heap[p]];
+          i = p;
+        }
+      }
+      function heapSiftDown(heap, i) {
+        const n = heap.length;
+        while (true) {
+          let sm = i,
+            l = 2 * i + 1,
+            r = 2 * i + 2;
+          if (l < n && Number(heap[l]) < Number(heap[sm])) sm = l;
+          if (r < n && Number(heap[r]) < Number(heap[sm])) sm = r;
+          if (sm === i) break;
+          [heap[sm], heap[i]] = [heap[i], heap[sm]];
+          i = sm;
+        }
+      }
+
+      function renderArrayViz() {
+        const cap = VS.capacity || 10;
+        const items = VS.items || [];
+        let cells = "";
+        for (let i = 0; i < cap; i++) {
+          const f = i < items.length;
+          let cls = f ? "filled" : "";
+          if (f && VS.highlight === i) cls = "highlight";
+          if (VS.removeAnim === i) cls = "removing";
+          if (f && VS.searchHit === i) cls = "search-hit";
+          cells += `<div class="array-cell ${cls}"><span class="cell-val">${f ? items[i] : ""}</span><span class="cell-idx">${i}</span></div>`;
+        }
+        let extra = "";
+        if (VS.resized)
+          extra = `<div class="resize-notice"><i class="ti ti-arrows-maximize"></i>Resized! Capacity: ${VS.oldCap} → ${cap}</div>`;
+        return `<div class="array-viz"><div class="array-row">${cells}</div>${extra}</div>`;
+      }
+      function renderLinkedViz() {
+        const items = VS.items || [];
+        if (!items.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty — add elements to see nodes</div>`;
+        let html = '<div class="linked-viz">';
+        for (let i = 0; i < items.length; i++) {
+          let cls = "";
+          if (VS.highlight === i) cls = "highlight";
+          if (VS.removeAnim === i) cls = "removing";
+          html += `<div class="ll-node-wrap">${i === 0 ? '<div class="ll-head-lbl">HEAD</div>' : '<div class="ll-head-lbl">&nbsp;</div>'}
+      <div class="ll-node"><div class="ll-box ${cls}"><div class="ll-data">${items[i]}</div><div class="ll-ptr">next→</div></div>
+      ${i < items.length - 1 ? '<div class="ll-arrow"><i class="ti ti-arrow-right"></i></div>' : ""}</div></div>`;
+        }
+        html += `<div class="ll-null">null</div></div>`;
+        return html;
+      }
+      function renderHashSetViz(ordered) {
+        const items = VS.items || [];
+        if (!items.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty set — add elements</div>`;
+        let html = '<div class="set-viz"><div class="set-items">';
+        for (let i = 0; i < items.length; i++) {
+          let cls = "";
+          if (VS.highlight === i) cls = "highlight";
+          if (VS.removeAnim === i) cls = "removing";
+          html += `<div class="set-pill ${cls}">${items[i]}</div>`;
+        }
+        html += "</div>";
+        if (VS.dupReject)
+          html += `<div class="set-notice"><i class="ti ti-x"></i>Duplicate rejected!</div>`;
+        if (ordered)
+          html += `<div style="font-size:11px;color:var(--text3);margin-top:6px"><i class="ti ti-link" style="font-size:11px"></i> Insertion order preserved</div>`;
+        else
+          html += `<div style="font-size:11px;color:var(--text3);margin-top:6px"><i class="ti ti-shuffle" style="font-size:11px"></i> Order may differ from insertion (HashSet is unordered)</div>`;
+        html += "</div>";
+        return html;
+      }
+      function renderBSTViz() {
+        const insertedOrder = [...(VS.items || [])];
+        if (!insertedOrder.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty tree — add numbers</div>`;
+        let root = null;
+        function bstInsert(node, val) {
+          if (!node) return { val, left: null, right: null };
+          if (Number(val) < Number(node.val))
+            node.left = bstInsert(node.left, val);
+          else if (Number(val) > Number(node.val))
+            node.right = bstInsert(node.right, val);
+          return node;
+        }
+        for (const v of insertedOrder) root = bstInsert(root, v);
+        const nodeR = 22,
+          hGap = 50,
+          vGap = 66;
+        const positions = {};
+        let counter = 0;
+        function layoutInorder(node, depth) {
+          if (!node) return;
+          layoutInorder(node.left, depth + 1);
+          positions[node.val] = {
+            x: counter * hGap,
+            y: depth * vGap,
+            val: node.val,
+            node,
+          };
+          counter++;
+          layoutInorder(node.right, depth + 1);
+        }
+        layoutInorder(root, 0);
+        const posArr = Object.values(positions);
+        const maxX = Math.max(...posArr.map((p) => p.x)) + nodeR * 2 + 10;
+        const maxY = Math.max(...posArr.map((p) => p.y)) + nodeR * 2 + 10;
+        const svgW = Math.max(maxX + 40, 300);
+        const svgH = maxY + 60;
+        const offsetX = 20 + nodeR;
+        let edges = "",
+          nodes = "";
+        function drawEdges(node) {
+          if (!node) return;
+          const p = positions[node.val];
+          if (node.left) {
+            const c = positions[node.left.val];
+            edges += `<line x1="${offsetX + p.x}" y1="${20 + p.y}" x2="${offsetX + c.x}" y2="${20 + c.y}" stroke="#2a3555" stroke-width="2"/>`;
+          }
+          if (node.right) {
+            const c = positions[node.right.val];
+            edges += `<line x1="${offsetX + p.x}" y1="${20 + p.y}" x2="${offsetX + c.x}" y2="${20 + c.y}" stroke="#2a3555" stroke-width="2"/>`;
+          }
+          drawEdges(node.left);
+          drawEdges(node.right);
+        }
+        drawEdges(root);
+        for (const { val, x, y } of posArr) {
+          const isHL = String(VS.highlightKey) === String(val);
+          const isSH = String(VS.searchHit) === String(val);
+          const fill = isHL ? "#041a10" : isSH ? "#120a28" : "#071230";
+          const stroke = isHL ? "#2ecc7a" : isSH ? "#9b6cf7" : "#1a3870";
+          const tf = isHL ? "#2ecc7a" : isSH ? "#9b6cf7" : "#4f8ef7";
+          nodes += `<circle cx="${offsetX + x}" cy="${20 + y}" r="${nodeR}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${offsetX + x}" y="${24 + y}" text-anchor="middle" font-size="12" font-weight="700" fill="${tf}" font-family="Inter,sans-serif">${val}</text>`;
+        }
+        return `<div class="tree-viz"><svg class="tree-svg" viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:${svgW}px;min-height:${svgH}px">${edges}${nodes}</svg></div>`;
+      }
+      function renderTreeMapViz() {
+        const pairs = VS.mapEntries || [];
+        if (!pairs.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty TreeMap — add key-value pairs</div>`;
+        let root = null;
+        function insert(node, entry) {
+          if (!node) return { ...entry, left: null, right: null };
+          if (String(entry.k) < String(node.k))
+            node.left = insert(node.left, entry);
+          else if (String(entry.k) > String(node.k))
+            node.right = insert(node.right, entry);
+          return node;
+        }
+        for (const e of pairs) root = insert(root, { k: e.k, v: e.v });
+        const nodeW = 68,
+          nodeH = 38,
+          hGap = 80,
+          vGap = 66;
+        const positions = {};
+        let counter = 0;
+        function layoutInorder(node, depth) {
+          if (!node) return;
+          layoutInorder(node.left, depth + 1);
+          positions[node.k] = {
+            x: counter * hGap,
+            y: depth * vGap,
+            k: node.k,
+            v: node.v,
+            node,
+          };
+          counter++;
+          layoutInorder(node.right, depth + 1);
+        }
+        layoutInorder(root, 0);
+        const posArr = Object.values(positions);
+        const maxX = Math.max(...posArr.map((p) => p.x)) + nodeW + 10;
+        const maxY = Math.max(...posArr.map((p) => p.y)) + nodeH + 10;
+        const svgW = Math.max(maxX + 60, 400);
+        const svgH = maxY + 70;
+        const offX = 30 + nodeW / 2;
+        let edges = "",
+          nodes = "";
+        function drawEdges(node) {
+          if (!node) return;
+          const p = positions[node.k];
+          if (node.left) {
+            const c = positions[node.left.k];
+            edges += `<line x1="${offX + p.x}" y1="${20 + p.y + nodeH / 2}" x2="${offX + c.x}" y2="${20 + c.y}" stroke="#2a3555" stroke-width="2"/>`;
+          }
+          if (node.right) {
+            const c = positions[node.right.k];
+            edges += `<line x1="${offX + p.x}" y1="${20 + p.y + nodeH / 2}" x2="${offX + c.x}" y2="${20 + c.y}" stroke="#2a3555" stroke-width="2"/>`;
+          }
+          drawEdges(node.left);
+          drawEdges(node.right);
+        }
+        drawEdges(root);
+        for (const { k, v, x, y } of posArr) {
+          const isHL = String(VS.highlightKey) === String(k);
+          const fill = isHL ? "#041a10" : "#200d00";
+          const stroke = isHL ? "#2ecc7a" : "#6b3010";
+          const tf = isHL ? "#2ecc7a" : "#f07d3e";
+          const vf = isHL ? "#2ecc7a88" : "#f07d3e88";
+          nodes += `<rect x="${offX + x - nodeW / 2}" y="${20 + y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${offX + x}" y="${20 + y + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="${tf}" font-family="Inter,sans-serif">${k}</text><text x="${offX + x}" y="${20 + y + 28}" text-anchor="middle" font-size="10" fill="${vf}" font-family="Inter,sans-serif">${v}</text>`;
+        }
+        return `<div class="tree-viz"><svg class="tree-svg" viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:${svgW}px;min-height:${svgH}px">${edges}${nodes}</svg></div>`;
+      }
+      function renderHashMapViz() {
+        const buckets = VS.buckets || Array.from({ length: 8 }, () => ({}));
+        let html = '<div class="map-viz">';
+        for (let i = 0; i < buckets.length; i++) {
+          const entries = Object.entries(buckets[i]);
+          html += `<div class="map-bucket"><div class="bucket-idx">bucket[${i}]</div><div class="bucket-chain">`;
+          for (let j = 0; j < entries.length; j++) {
+            const [k, v] = entries[j];
+            const isHL = VS.highlightKey === k;
+            const isRM = VS.removeKey === k;
+            const cls = isHL ? "highlight" : isRM ? "removing" : "";
+            if (j > 0) html += `<span class="bucket-arrow">→</span>`;
+            html += `<div class="bucket-entry ${cls}"><i class="ti ti-key" style="font-size:11px"></i>${k} → ${v}</div>`;
+          }
+          html += "</div></div>";
+        }
+        html += `<div class="map-legend"><i class="ti ti-info-circle"></i>bucket = hash(key) % capacity &nbsp;|&nbsp; Collisions shown as chains</div></div>`;
+        return html;
+      }
+      function renderPQueueViz() {
+        const heap = VS.heap || [];
+        if (!heap.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty heap — add numbers</div>`;
+        const nodeR = 24,
+          vGap = 68;
+        const levels = Math.floor(Math.log2(heap.length)) + 1;
+        const svgW = Math.max(300, Math.pow(2, levels - 1) * 56 + 80);
+        const svgH = levels * vGap + 60;
+        function posForIdx(i) {
+          const level = Math.floor(Math.log2(i + 1));
+          const posInLevel = i - Math.pow(2, level) + 1;
+          const totalAtLevel = Math.pow(2, level);
+          const x = (svgW / (totalAtLevel + 1)) * (posInLevel + 1);
+          const y = 40 + level * vGap;
+          return { x, y };
+        }
+        let edges = "",
+          nodesSVG = "";
+        for (let i = 0; i < heap.length; i++) {
+          const { x, y } = posForIdx(i);
+          const leftIdx = 2 * i + 1,
+            rightIdx = 2 * i + 2;
+          if (leftIdx < heap.length) {
+            const { x: lx, y: ly } = posForIdx(leftIdx);
+            edges += `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#0d5548" stroke-width="1.5"/>`;
+          }
+          if (rightIdx < heap.length) {
+            const { x: rx, y: ry } = posForIdx(rightIdx);
+            edges += `<line x1="${x}" y1="${y}" x2="${rx}" y2="${ry}" stroke="#0d5548" stroke-width="1.5"/>`;
+          }
+        }
+        for (let i = 0; i < heap.length; i++) {
+          const { x, y } = posForIdx(i);
+          const isHL = VS.heapHL === i;
+          const isRM = VS.heapRM === i;
+          const fill = isRM ? "#200a0c" : isHL ? "#041a10" : "#041a16";
+          const stroke = isRM ? "#e8414d" : isHL ? "#2ecc7a" : "#0d5548";
+          const tf = isRM ? "#e8414d" : isHL ? "#2ecc7a" : "#2dcbb0";
+          nodesSVG += `<circle cx="${x}" cy="${y}" r="${nodeR}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tf}" font-family="Inter,sans-serif">${heap[i]}</text>${i === 0 ? `<text x="${x}" y="${y - nodeR - 6}" text-anchor="middle" font-size="9" fill="#2dcbb0" font-family="Inter,sans-serif">MIN</text>` : ""}`;
+        }
+        let arrHTML =
+          '<div style="margin-top:12px"><div style="font-size:10px;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:700">Internal array representation</div><div class="pq-array-row">';
+        for (let i = 0; i < heap.length; i++) {
+          const isHL = VS.heapHL === i;
+          const isRM = VS.heapRM === i;
+          const cls = isHL ? "highlight" : isRM ? "removing" : "";
+          arrHTML += `<div class="pq-cell ${cls}"><span>${heap[i]}</span><span class="pq-idx">[${i}]</span></div>`;
+        }
+        arrHTML += `</div></div>`;
+        if (heap.length)
+          arrHTML += `<div style="margin-top:10px"><div class="pq-min-badge"><i class="ti ti-arrow-up"></i>Minimum (peek) = ${heap[0]}</div></div>`;
+        return `<div class="pq-viz"><div class="tree-viz"><svg class="tree-svg" viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:${svgW}px;min-height:${svgH}px">${edges}${nodesSVG}</svg></div>${arrHTML}</div>`;
+      }
+      function renderDequeViz() {
+        const items = VS.items || [];
+        if (!items.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty deque — add elements</div>`;
+        let html = '<div class="deque-viz"><div class="deque-track">';
+        for (let i = 0; i < items.length; i++) {
+          let cls = "filled";
+          if (i === 0) cls += " front-mark";
+          if (i === items.length - 1) cls += " rear-mark";
+          if (VS.highlight === i) cls += " highlight";
+          if (VS.removeAnim === i) cls += " removing";
+          html += `<div class="deque-cell ${cls}">${items[i]}</div>`;
+        }
+        html += `</div><div style="font-size:11px;color:var(--text3);margin-top:22px;display:flex;gap:20px"><span><i class="ti ti-arrow-left" style="font-size:11px"></i> offerFirst/pollFirst (head)</span><span>offerLast/pollLast (tail) <i class="ti ti-arrow-right" style="font-size:11px"></i></span></div></div>`;
+        return html;
+      }
+      function renderStackViz() {
+        const items = VS.items || [];
+        if (!items.length)
+          return `<div class="viz-empty"><i class="ti ti-mood-empty"></i>Empty stack — push elements</div>`;
+        let html = '<div class="stack-viz">';
+        for (let i = 0; i < items.length; i++) {
+          const isTop = i === items.length - 1;
+          const isPush = VS.pushAnim === i;
+          const isPop = VS.popAnim === i;
+          const cls = isPop
+            ? "popping"
+            : isPush
+              ? "pushing"
+              : isTop
+                ? "top"
+                : "";
+          html += `<div class="stack-cell ${cls}">${items[i]}</div>`;
+        }
+        html += "</div>";
+        return html;
+      }
+      function getVizHTML(type) {
+        switch (type) {
+          case "array":
+            return renderArrayViz();
+          case "linked":
+            return renderLinkedViz();
+          case "hashset":
+            return renderHashSetViz(false);
+          case "linkedhashset":
+            return renderHashSetViz(true);
+          case "bst":
+            return renderBSTViz();
+          case "treemap":
+            return renderTreeMapViz();
+          case "hashmap":
+            return renderHashMapViz();
+          case "pqueue":
+            return renderPQueueViz();
+          case "deque":
+            return renderDequeViz();
+          case "stack":
+            return renderStackViz();
+          default:
+            return '<div class="viz-empty">Visualizer ready.</div>';
+        }
+      }
+
+      /* ====================================================
+   OPERATIONS
+==================================================== */
+      function doOp(op) {
+        const val = (document.getElementById("valInput")?.value || "").trim();
+        const idx = (document.getElementById("idxInput")?.value || "").trim();
+        const d = DATA[curCat].impls[curImpl];
+        const vt = d.vizType;
+        VS.highlight = -1;
+        VS.removeAnim = -1;
+        VS.searchHit = -1;
+        VS.highlightKey = null;
+        VS.dupReject = false;
+        VS.resized = false;
+        VS.removeKey = null;
+        VS.heapHL = -1;
+        VS.heapRM = -1;
+        VS.pushAnim = -1;
+        VS.popAnim = -1;
+
+        if (op === "add") {
+          if (!val) {
+            setLog("Enter a value first!", "err");
+            updateViz();
+            return;
+          }
+          if (vt === "array") {
+            if (VS.items.length >= VS.capacity) {
+              VS.oldCap = VS.capacity;
+              VS.capacity =
+                curImpl === "Vector"
+                  ? VS.capacity * 2
+                  : Math.floor(VS.capacity * 1.5) + 1;
+              VS.resized = true;
+            }
+            VS.items.push(val);
+            VS.highlight = VS.items.length - 1;
+            setLog(
+              `add("${val}") → index ${VS.items.length - 1}${VS.resized ? ` | Resized: ${VS.oldCap}→${VS.capacity}` : ""}`,
+              VS.resized ? "info" : "ok",
+            );
+          } else if (vt === "stack") {
+            if (VS.items.length >= VS.capacity) {
+              VS.oldCap = VS.capacity;
+              VS.capacity = VS.capacity * 2;
+              VS.resized = true;
+            }
+            VS.items.push(val);
+            VS.pushAnim = VS.items.length - 1;
+            setLog(`push("${val}") → pushed to top`, "ok");
+          } else if (vt === "linked") {
+            VS.items.push(val);
+            VS.highlight = VS.items.length - 1;
+            setLog(`add("${val}") → new Node created, linked at tail`, "ok");
+          } else if (vt === "hashset" || vt === "linkedhashset") {
+            if (VS.items.includes(val)) {
+              VS.dupReject = true;
+              setLog(`add("${val}") → REJECTED: duplicate!`, "err");
+            } else {
+              VS.items.push(val);
+              VS.highlight = VS.items.length - 1;
+              setLog(
+                `add("${val}") → inserted (hash=${simpleHash(val, 16)})`,
+                "ok",
+              );
+            }
+          } else if (vt === "bst") {
+            if (VS.items.includes(val))
+              setLog(
+                `add("${val}") → REJECTED: TreeSet has no duplicates`,
+                "err",
+              );
+            else {
+              VS.items.push(val);
+              VS.highlightKey = val;
+              setLog(
+                `add(${val}) → inserted into Red-Black tree (sorted)`,
+                "ok",
+              );
+            }
+          } else if (vt === "hashmap" || vt === "treemap") {
+            if (!idx) {
+              setLog(
+                'Map: enter key in "Key" field and value in "Value" field',
+                "err",
+              );
+              updateViz();
+              return;
+            }
+            if (vt === "hashmap") {
+              const b = simpleHash(idx, VS.buckets.length);
+              VS.buckets[b][idx] = val;
+              VS.highlightKey = idx;
+              setLog(`put("${idx}","${val}") → bucket[${b}]`, "ok");
+            } else {
+              const ex = VS.mapEntries.findIndex((e) => e.k === idx);
+              if (ex >= 0) VS.mapEntries[ex].v = val;
+              else VS.mapEntries.push({ k: idx, v: val });
+              VS.highlightKey = idx;
+              setLog(`put("${idx}","${val}") → sorted by key in tree`, "ok");
+            }
+          } else if (vt === "pqueue") {
+            VS.heap.push(val);
+            heapSiftUp(VS.heap, VS.heap.length - 1);
+            VS.heapHL = 0;
+            setLog(`offer(${val}) → heapified. Min=${VS.heap[0]}`, "ok");
+          } else if (vt === "deque") {
+            const front = idx === "0" || idx === "front";
+            if (front) {
+              VS.items.unshift(val);
+              VS.highlight = 0;
+              setLog(`offerFirst("${val}") → added at HEAD`, "ok");
+            } else {
+              VS.items.push(val);
+              VS.highlight = VS.items.length - 1;
+              setLog(`offerLast("${val}") → added at TAIL`, "ok");
+            }
+          }
+        } else if (op === "remove") {
+          if (vt === "array") {
+            const i = idx !== "" ? parseInt(idx) : VS.items.length - 1;
+            if (isNaN(i) || i < 0 || i >= VS.items.length) {
+              setLog("Index out of bounds", "err");
+              updateViz();
+              return;
+            }
+            VS.removeAnim = i;
+            updateViz();
+            setTimeout(() => {
+              VS.items.splice(i, 1);
+              VS.removeAnim = -1;
+              setLog(`remove(${i}) → done. Shifted left.`, "ok");
+              updateViz();
+            }, 450);
+            return;
+          } else if (vt === "stack") {
+            if (!VS.items.length) {
+              setLog("Stack empty!", "err");
+              updateViz();
+              return;
+            }
+            VS.popAnim = VS.items.length - 1;
+            updateViz();
+            setTimeout(() => {
+              const top = VS.items.pop();
+              VS.popAnim = -1;
+              setLog(`pop() → "${top}" removed`, "ok");
+              updateViz();
+            }, 450);
+            return;
+          } else if (vt === "linked") {
+            const i = idx !== "" ? parseInt(idx) : VS.items.length - 1;
+            if (isNaN(i) || i < 0 || i >= VS.items.length) {
+              setLog("Invalid index", "err");
+              updateViz();
+              return;
+            }
+            VS.removeAnim = i;
+            updateViz();
+            setTimeout(() => {
+              VS.items.splice(i, 1);
+              VS.removeAnim = -1;
+              setLog(`remove(${i}) → node unlinked`, "ok");
+              updateViz();
+            }, 450);
+            return;
+          } else if (vt === "hashset" || vt === "linkedhashset") {
+            const t = val || idx;
+            const i = VS.items.indexOf(t);
+            if (i < 0) {
+              setLog(`"${t}" not in set`, "err");
+              updateViz();
+              return;
+            }
+            VS.removeAnim = i;
+            updateViz();
+            setTimeout(() => {
+              VS.items.splice(i, 1);
+              VS.removeAnim = -1;
+              setLog(`remove("${t}") → removed`, "ok");
+              updateViz();
+            }, 400);
+            return;
+          } else if (vt === "bst") {
+            const t = val || idx;
+            const i = VS.items.indexOf(t);
+            if (i < 0) {
+              setLog(`"${t}" not in TreeSet`, "err");
+              updateViz();
+              return;
+            }
+            VS.items.splice(i, 1);
+            VS.highlightKey = null;
+            setLog(`remove("${t}") → rebalanced`, "ok");
+          } else if (vt === "hashmap") {
+            const key = idx || val;
+            let found = false;
+            for (const b of VS.buckets) {
+              if (key in b) {
+                VS.removeKey = key;
+                updateViz();
+                setTimeout(() => {
+                  delete b[key];
+                  VS.removeKey = null;
+                  setLog(`remove("${key}") → deleted`, "ok");
+                  updateViz();
+                }, 400);
+                found = true;
+                break;
+              }
+            }
+            if (!found) setLog(`Key "${key}" not found`, "err");
+            return;
+          } else if (vt === "treemap") {
+            const key = idx || val;
+            const i = VS.mapEntries.findIndex((e) => e.k === key);
+            if (i < 0) {
+              setLog(`Key "${key}" not found`, "err");
+              updateViz();
+              return;
+            }
+            VS.mapEntries.splice(i, 1);
+            setLog(`remove("${key}") → removed, rebalanced`, "ok");
+          } else if (vt === "pqueue") {
+            if (!VS.heap.length) {
+              setLog("Heap empty!", "err");
+              updateViz();
+              return;
+            }
+            VS.heapRM = 0;
+            updateViz();
+            setTimeout(() => {
+              const mn = VS.heap[0];
+              VS.heap[0] = VS.heap[VS.heap.length - 1];
+              VS.heap.pop();
+              heapSiftDown(VS.heap, 0);
+              VS.heapRM = -1;
+              VS.heapHL = 0;
+              setLog(
+                `poll() → removed min "${mn}". New min: ${VS.heap[0] || "empty"}`,
+                "ok",
+              );
+              updateViz();
+            }, 500);
+            return;
+          } else if (vt === "deque") {
+            const front = idx === "0" || idx === "front" || !idx;
+            if (!VS.items.length) {
+              setLog("Deque empty!", "err");
+              updateViz();
+              return;
+            }
+            if (front) {
+              VS.removeAnim = 0;
+              updateViz();
+              setTimeout(() => {
+                VS.items.shift();
+                VS.removeAnim = -1;
+                setLog("pollFirst() → head removed", "ok");
+                updateViz();
+              }, 400);
+              return;
+            } else {
+              VS.removeAnim = VS.items.length - 1;
+              updateViz();
+              setTimeout(() => {
+                VS.items.pop();
+                VS.removeAnim = -1;
+                setLog("pollLast() → tail removed", "ok");
+                updateViz();
+              }, 400);
+              return;
+            }
+          }
+        } else if (op === "get") {
+          const i = parseInt(idx);
+          if (isNaN(i) || i < 0 || i >= (VS.items || []).length) {
+            setLog("Index out of bounds", "err");
+            updateViz();
+            return;
+          }
+          VS.highlight = i;
+          setLog(`get(${i}) → "${VS.items[i]}" — O(1) direct access`, "ok");
+        } else if (op === "set") {
+          const i = parseInt(idx);
+          if (!val) {
+            setLog("Enter a value!", "err");
+            updateViz();
+            return;
+          }
+          if (isNaN(i) || i < 0 || i >= (VS.items || []).length) {
+            setLog("Invalid index!", "err");
+            updateViz();
+            return;
+          }
+          VS.items[i] = val;
+          VS.highlight = i;
+          setLog(`set(${i},"${val}") → replaced`, "ok");
+        } else if (op === "search") {
+          const t = val || idx;
+          const vt2 = DATA[curCat].impls[curImpl].vizType;
+          if (
+            vt2 === "array" ||
+            vt2 === "stack" ||
+            vt2 === "linked" ||
+            vt2 === "deque"
+          ) {
+            const i = (VS.items || []).indexOf(t);
+            VS.searchHit = i;
+            setLog(
+              i >= 0
+                ? `indexOf("${t}") → ${i} found`
+                : `indexOf("${t}") → -1 (not found)`,
+              "ok",
+            );
+          } else if (vt2 === "hashset" || vt2 === "linkedhashset") {
+            const i = (VS.items || []).indexOf(t);
+            VS.highlight = i;
+            setLog(
+              i >= 0 ? `contains("${t}") → true` : `contains("${t}") → false`,
+              "ok",
+            );
+          } else if (vt2 === "bst") {
+            VS.searchHit = t;
+            const found = (VS.items || []).includes(t);
+            setLog(
+              found
+                ? `contains("${t}") → true — O(log n)`
+                : `contains("${t}") → false`,
+              "ok",
+            );
+          } else if (vt2 === "hashmap") {
+            VS.highlightKey = t;
+            let found = null;
+            for (const b of VS.buckets) {
+              if (t in b) {
+                found = b[t];
+                break;
+              }
+            }
+            setLog(
+              found !== null
+                ? `get("${t}") → "${found}"`
+                : `Key "${t}" not found`,
+              "ok",
+            );
+          } else if (vt2 === "treemap") {
+            VS.highlightKey = t;
+            const e = VS.mapEntries.find((e) => e.k === t);
+            setLog(
+              e ? `get("${t}") → "${e.v}" — O(log n)` : ` Key "${t}" not found`,
+              "ok",
+            );
+          } else if (vt2 === "pqueue") {
+            const i = (VS.heap || []).findIndex((x) => String(x) === t);
+            VS.heapHL = i;
+            setLog(
+              i >= 0
+                ? `contains("${t}") → true at [${i}] — O(n) scan`
+                : `"${t}" not in heap`,
+              "ok",
+            );
+          }
+        } else if (op === "contains") {
+          const t = val;
+          const i = (VS.items || []).indexOf(t);
+          VS.highlight = i;
+          setLog(
+            i >= 0 ? `contains("${t}") → true` : `contains("${t}") → false`,
+            "ok",
+          );
+        } else if (op === "peek") {
+          if (
+            DATA[curCat].impls[curImpl].vizType === "pqueue" &&
+            VS.heap.length
+          ) {
+            VS.heapHL = 0;
+            setLog(`peek() → "${VS.heap[0]}" (minimum, O(1))`, "ok");
+          } else if (
+            DATA[curCat].impls[curImpl].vizType === "deque" &&
+            VS.items.length
+          ) {
+            VS.highlight = 0;
+            setLog(`peekFirst() → "${VS.items[0]}" (O(1))`, "ok");
+          } else setLog("Empty — nothing to peek", "err");
+        } else if (op === "size") {
+          let sz = 0;
+          const vt3 = DATA[curCat].impls[curImpl].vizType;
+          if (vt3 === "hashmap")
+            for (const b of VS.buckets) sz += Object.keys(b).length;
+          else if (vt3 === "treemap") sz = VS.mapEntries.length;
+          else if (vt3 === "pqueue") sz = VS.heap.length;
+          else sz = (VS.items || []).length;
+          setLog(`size() → ${sz}`, "ok");
+        } else if (op === "clear") {
+          resetVS(DATA[curCat].impls[curImpl].vizType);
+          setLog("clear() → all elements removed", "ok");
+        }
+        updateViz();
+      }
+
+      /* ====================================================
+   BUILD OPS PANEL
+==================================================== */
+      function buildOpsHTML(d) {
+        const isMap = d.vizType === "hashmap" || d.vizType === "treemap";
+        const isDeque = d.vizType === "deque";
+        let inputsHTML = "";
+        if (isMap) {
+          inputsHTML = `<div class="input-group"><label>Key</label><input id="idxInput" placeholder="Key"/></div>
+      <div class="input-group"><label>Value</label><input id="valInput" placeholder="Value"/></div>`;
+        } else if (d.vizType === "array" || d.vizType === "linked") {
+          inputsHTML = `<div class="input-group"><label>Value</label><input id="valInput" placeholder="Value"/></div>
+      <div class="input-group"><label>Index (optional)</label><input id="idxInput" placeholder="Index"/></div>`;
+        } else if (isDeque) {
+          inputsHTML = `<div class="input-group"><label>Value</label><input id="valInput" placeholder="Value"/></div>
+      <div class="input-group"><label>Side (front=0 / tail=1)</label><input id="idxInput" placeholder="0=front, 1=tail"/></div>`;
+        } else {
+          inputsHTML = `<div class="input-group"><label>Value</label><input id="valInput" placeholder="Value"/></div>
+      <div class="input-group" style="display:none"><input id="idxInput"/></div>`;
+        }
+        const opMap = {
+          add: { cls: "btn-add", icon: "ti-plus", label: "Add" },
+          remove: { cls: "btn-remove", icon: "ti-trash", label: "Remove" },
+          get: { cls: "btn-get", icon: "ti-hand-finger", label: "Get(i)" },
+          set: { cls: "btn-set", icon: "ti-pencil", label: "Set(i,v)" },
+          search: { cls: "btn-search", icon: "ti-search", label: "Search" },
+          contains: {
+            cls: "btn-contains",
+            icon: "ti-check",
+            label: "Contains",
+          },
+          peek: { cls: "btn-peek", icon: "ti-eye", label: "Peek" },
+          size: { cls: "btn-size", icon: "ti-ruler", label: "Size" },
+          clear: { cls: "btn-clear", icon: "ti-x", label: "Clear" },
+        };
+        let btns = "";
+        for (const op of d.ops || []) {
+          const o = opMap[op];
+          if (!o) continue;
+          btns += `<button class="op-btn ${o.cls}" onclick="doOp('${op}')"><i class="ti ${o.icon}"></i>${o.label}</button>`;
+        }
+        return `<div class="ops-inputs">${inputsHTML}</div><div class="ops-grid">${btns}</div>
+    <div class="op-log" id="opLog">${logHTML()}</div>`;
+      }
+
+      /* ====================================================
+   IMPL DETAIL VIEW
+==================================================== */
+      function showImpl(cat, impl) {
+        curCat = cat;
+        curImpl = impl;
+        view = "impl";
+        const d = DATA[cat].impls[impl];
+        resetVS(d.vizType);
+        setLog("Ready — use the buttons to interact!", "info");
+        updateBreadcrumb();
+        const catD = DATA[cat];
+
+        let propsHTML = '<div class="props-grid">';
+        for (const p of d.props) {
+          propsHTML += `<div class="prop-row"><span class="prop-key">${p.k}</span><span class="prop-val prop-${p.c}">${p.v}</span></div>`;
+        }
+        propsHTML += "</div>";
+
+        let cxHTML = `<table class="complex-table"><thead><tr><th>Operation</th><th>Best Case</th><th>Worst Case</th></tr></thead><tbody>`;
+        for (const r of d.complexity) {
+          cxHTML += `<tr><td>${r.op}</td><td class="${complexClass(r.b)}">${r.b}</td><td class="${complexClass(r.w)}">${r.w}</td></tr>`;
+        }
+        cxHTML += `</tbody></table>`;
+
+        let capHTML = `<div class="cap-grid">
+    <div class="cap-badge"><div class="cap-lbl">Default Capacity</div><div class="cap-val">${d.capacity.default}</div></div>
+    <div class="cap-badge"><div class="cap-lbl">Growth</div><div class="cap-val">${d.capacity.growth}</div><div class="cap-formula">${d.capacity.formula}</div></div>
+  </div>`;
+
+        let othersHTML = "";
+        const others = Object.keys(catD.impls).filter((k) => k !== impl);
+        if (others.length) {
+          othersHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:.5rem">
+      ${others.map((o) => `<div class="impl-chip" onclick="showImpl('${cat}','${o}')"><i class="ti ${catD.impls[o].icon}"></i>${o}</div>`).join("")}
+    </div>`;
+        }
+
+        document.getElementById("mainContent").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <button class="back-btn" onclick="showCat('${cat}')"><i class="ti ti-arrow-left"></i>Back to ${cat}</button>
+      <button class="back-btn" onclick="goHome()" style="border-color:var(--border)"><i class="ti ti-home"></i>Home</button>
+    </div>
+
+    <div class="info-card" style="--card-color:${catD.color};border-color:${catD.colorBorder}">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,${catD.color},transparent);opacity:.5"></div>
+      <h2><i class="ti ${d.icon}" style="color:${catD.color}"></i>${impl}</h2>
+      <p style="margin-bottom:.75rem">${d.desc}</p>
+      ${capHTML}
+    </div>
+
+    <div class="info-card">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-ops')"><i class="ti ti-play"></i>Interactive Demo</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-demo');resetDemoView('${cat}','${impl}')"><i class="ti ti-device-tv"></i>Working Demo</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-props')"><i class="ti ti-settings"></i>Properties</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-complexity')"><i class="ti ti-chart-bar"></i>Complexity</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-how')"><i class="ti ti-bulb"></i>How It Works</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-code')"><i class="ti ti-code"></i>Java Code</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-hier')"><i class="ti ti-sitemap"></i>Hierarchy</button>
+      </div>
+
+      <div id="tab-ops" class="tab-pane active">
+        <div class="viz-container" style="margin-bottom:1rem">
+          <div class="viz-title"><i class="ti ti-eye"></i>Live Visualizer — ${impl}</div>
+          <div id="vizArea">${getVizHTML(d.vizType)}</div>
+        </div>
+        ${buildOpsHTML(d)}
+      </div>
+
+      <div id="tab-demo" class="tab-pane">
+        <div class="demo-panel">
+          <div class="demo-desc-bar" id="demoDesc">
+            <i class="ti ti-player-play" style="color:var(--blue2)"></i>Click ▶ Play Demo to watch a step-by-step animation
+          </div>
+          <div class="viz-container" style="margin-bottom:.5rem">
+            <div class="viz-title" style="justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <span><i class="ti ti-device-tv"></i>Working Visualization — ${impl}</span>
+              <span id="demoElemBadge" style="display:none;align-items:center;gap:8px;background:var(--blue-bg);border:1px solid var(--blue-border);border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--blue2);font-family:'JetBrains Mono',monospace;box-shadow:0 0 14px var(--blue-glow);animation:elemPop .3s ease">
+                <i class="ti ti-box" style="font-size:13px"></i>
+                <span id="demoElemLabel">—</span>
+              </span>
+            </div>
+            <div id="demoVizArea"><div class="viz-empty"><i class="ti ti-player-play"></i>Press Play Demo to start</div></div>
+          </div>
+          <div class="demo-controls">
+            <button class="btn-demo-play" id="demoPlayBtn" onclick="startDemo('${cat}','${impl}')">
+              <i class="ti ti-player-play"></i>Play Demo
+            </button>
+            <button class="btn-demo-reset" onclick="resetDemoView('${cat}','${impl}')">
+              <i class="ti ti-refresh"></i>Restart
+            </button>
+            <span class="demo-speed-label">
+              Speed:
+              <select id="demoSpeed">
+                <option value="600">Fast</option>
+                <option value="900" selected>Normal</option>
+                <option value="1500">Slow</option>
+                <option value="2200">Very Slow</option>
+              </select>
+            </span>
+          </div>
+          <div class="demo-progress" id="demoDots"></div>
+        </div>
+      </div>
+
+      <div id="tab-props" class="tab-pane">
+        <div class="sec-label">Properties</div>
+        ${propsHTML}
+      </div>
+
+      <div id="tab-complexity" class="tab-pane">
+        <div class="sec-label">Time Complexity</div>
+        ${cxHTML}
+      </div>
+
+      <div id="tab-how" class="tab-pane">
+        <div class="sec-label">How It Works Internally</div>
+        <div class="how-card">${d.howItWorks}</div>
+      </div>
+
+      <div id="tab-code" class="tab-pane">
+        <div class="sec-label">Java Example</div>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)"><i class="ti ti-copy"></i> Copy</button>
+          <pre>${d.javaCode}</pre>
+        </div>
+      </div>
+
+      <div id="tab-hier" class="tab-pane">
+        <div class="sec-label">Class Hierarchy</div>
+        ${hierSVGForCat(cat, impl)}
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="sec-label" style="margin-bottom:.5rem">Other ${cat} Implementations</div>
+      ${othersHTML || '<span style="font-size:13px;color:var(--text3)">No other implementations in this category</span>'}
+    </div>
+  `;
+      }
+
+      /* ====================================================
+   CATEGORY VIEW
+==================================================== */
+      function showCat(cat) {
+        curCat = cat;
+        curImpl = null;
+        view = "cat";
+        updateBreadcrumb();
+        const d = DATA[cat];
+        let implsHTML = '<div class="cat-row">';
+        for (const [name, impl] of Object.entries(d.impls)) {
+          implsHTML += `<div class="impl-chip" onclick="showImpl('${cat}','${name}')"><i class="ti ${impl.icon}"></i>${name}</div>`;
+        }
+        implsHTML += "</div>";
+
+        document.getElementById("mainContent").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left"></i>Home</button>
+    </div>
+
+    <div class="info-card" style="border-color:${d.colorBorder}">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,${d.color},transparent);opacity:.5"></div>
+      <h2><i class="ti ${d.icon}" style="color:${d.color}"></i>${cat}</h2>
+      <p>${d.desc}</p>
+      <div class="tc-badge-row" style="margin-top:.75rem">
+        ${d.badges.map((b) => `<span class="tc-badge" style="background:${d.colorBg};color:${d.color};border-color:${d.colorBorder}">${b}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="sec-label">Implementations</div>
+      ${implsHTML}
+    </div>
+
+    <div class="global-hier-card">
+      <div class="sec-label">Class Hierarchy — ${cat}</div>
+      ${hierSVGForCat(cat, null)}
+    </div>
+  `;
+      }
+
+      /* ====================================================
+   COMPARE VIEW
+==================================================== */
+      function showCompare() {
+        view = "compare";
+        curImpl = null;
+        const bc = document.getElementById("breadcrumb");
+        if (bc)
+          bc.innerHTML = `<span style="cursor:pointer;color:var(--text2)" onclick="goHome()">Home</span>
+    <i class="ti ti-chevron-right" style="font-size:12px"></i>
+    <span class="crumb-active">Compare All</span>`;
+
+        const allImpls = [
+          {
+            cat: "List",
+            name: "ArrayList",
+            order: "Insertion",
+            nulls: "Yes",
+            threadSafe: "No",
+            backed: "Object[]",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(1)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "List",
+            name: "LinkedList",
+            order: "Insertion",
+            nulls: "Yes",
+            threadSafe: "No",
+            backed: "Nodes",
+            addBest: "O(1)",
+            addWorst: "O(1)",
+            getBest: "O(1)",
+            getWorst: "O(n)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "List",
+            name: "Vector",
+            order: "Insertion",
+            nulls: "Yes",
+            threadSafe: "Yes",
+            backed: "Object[]",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(1)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "List",
+            name: "Stack",
+            order: "LIFO",
+            nulls: "Yes",
+            threadSafe: "Yes",
+            backed: "Vector",
+            addBest: "O(1)",
+            addWorst: "O(1)",
+            getBest: "O(1)",
+            getWorst: "O(n)",
+            removeBest: "O(1)",
+            removeWorst: "O(1)",
+          },
+          {
+            cat: "Set",
+            name: "HashSet",
+            order: "None",
+            nulls: "1",
+            threadSafe: "No",
+            backed: "HashMap",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "—",
+            getWorst: "—",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "Set",
+            name: "LinkedHashSet",
+            order: "Insertion",
+            nulls: "1",
+            threadSafe: "No",
+            backed: "LinkedHashMap",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "—",
+            getWorst: "—",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "Set",
+            name: "TreeSet",
+            order: "Sorted",
+            nulls: "No",
+            threadSafe: "No",
+            backed: "TreeMap (RBT)",
+            addBest: "O(lgn)",
+            addWorst: "O(lgn)",
+            getBest: "—",
+            getWorst: "—",
+            removeBest: "O(lgn)",
+            removeWorst: "O(lgn)",
+          },
+          {
+            cat: "Queue",
+            name: "PriorityQueue",
+            order: "Priority",
+            nulls: "No",
+            threadSafe: "No",
+            backed: "Object[]",
+            addBest: "O(lgn)",
+            addWorst: "O(lgn)",
+            getBest: "O(1)",
+            getWorst: "O(1)",
+            removeBest: "O(lgn)",
+            removeWorst: "O(lgn)",
+          },
+          {
+            cat: "Queue",
+            name: "ArrayDeque",
+            order: "Insertion",
+            nulls: "No",
+            threadSafe: "No",
+            backed: "Object[]",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(1)",
+            removeBest: "O(1)",
+            removeWorst: "O(1)",
+          },
+          {
+            cat: "Map",
+            name: "HashMap",
+            order: "None",
+            nulls: "1 key",
+            threadSafe: "No",
+            backed: "Array+RBT",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(n)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "Map",
+            name: "LinkedHashMap",
+            order: "Insertion",
+            nulls: "1 key",
+            threadSafe: "No",
+            backed: "HashMap+LL",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(n)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+          {
+            cat: "Map",
+            name: "TreeMap",
+            order: "Sorted",
+            nulls: "No",
+            threadSafe: "No",
+            backed: "Red-Black tree",
+            addBest: "O(lgn)",
+            addWorst: "O(lgn)",
+            getBest: "O(lgn)",
+            getWorst: "O(lgn)",
+            removeBest: "O(lgn)",
+            removeWorst: "O(lgn)",
+          },
+          {
+            cat: "Map",
+            name: "Hashtable",
+            order: "None",
+            nulls: "No",
+            threadSafe: "Yes",
+            backed: "Array (legacy)",
+            addBest: "O(1)",
+            addWorst: "O(n)",
+            getBest: "O(1)",
+            getWorst: "O(n)",
+            removeBest: "O(1)",
+            removeWorst: "O(n)",
+          },
+        ];
+        const catColor = {
+          List: "var(--blue)",
+          Set: "var(--purple)",
+          Queue: "var(--teal)",
+          Map: "var(--orange)",
+        };
+        const catIcon = {
+          List: "ti-list",
+          Set: "ti-circles",
+          Queue: "ti-arrow-right-bar",
+          Map: "ti-map",
+        };
+
+        function cxClass(s) {
+          if (!s || s === "—") return "ct-neutral";
+          if (s.startsWith("O(1)")) return "ct-good";
+          if (s.includes("lg")) return "ct-neutral";
+          return "ct-warn";
+        }
+        function tsClass(v) {
+          return v === "Yes" ? "ct-good" : "ct-bad";
+        }
+        function orderClass(v) {
+          if (v === "Sorted" || v === "Insertion") return "ct-good";
+          if (v === "None") return "ct-warn";
+          return "ct-neutral";
+        }
+
+        let rows = "";
+        for (const r of allImpls) {
+          const d = DATA[r.cat].impls[r.name];
+          rows += `<tr>
+      <td><div class="impl-name" style="color:${catColor[r.cat]};cursor:pointer" onclick="showImpl('${r.cat}','${r.name}')">
+        <i class="ti ${d.icon}"></i>${r.name}</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:2px">${r.cat}</div></td>
+      <td class="${orderClass(r.order)}">${r.order}</td>
+      <td class="${r.nulls === "No" ? "ct-bad" : "ct-neutral"}">${r.nulls}</td>
+      <td class="${tsClass(r.threadSafe)}">${r.threadSafe}</td>
+      <td class="ct-mono" style="color:var(--text2)">${r.backed}</td>
+      <td class="${cxClass(r.addBest)}">${r.addBest}</td>
+      <td class="${cxClass(r.addWorst)}">${r.addWorst}</td>
+      <td class="${cxClass(r.getBest)}">${r.getBest}</td>
+      <td class="${cxClass(r.removeBest)}">${r.removeBest}</td>
+    </tr>`;
+        }
+
+        document.getElementById("mainContent").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <button class="back-btn" onclick="goHome()"><i class="ti ti-arrow-left"></i>Home</button>
+    </div>
+    <div class="info-card">
+      <h2><i class="ti ti-table"></i>All Collections Comparison</h2>
+      <p>Side-by-side comparison of all 13 Java Collection implementations. Click any name to explore it.</p>
+    </div>
+    <div class="info-card">
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead><tr>
+            <th>Implementation</th>
+            <th>Order</th>
+            <th>Nulls</th>
+            <th>Thread-Safe</th>
+            <th>Backed by</th>
+            <th>Add (best)</th>
+            <th>Add (worst)</th>
+            <th>Get (best)</th>
+            <th>Remove (best)</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+    ${renderCheatSheet()}
+  `;
+      }
+
+      /* ====================================================
+   CHEAT SHEET
+==================================================== */
+      function renderCheatSheet() {
+        const cards = [
+          {
+            title: "Need fast random access?",
+            icon: "ti-hand-finger",
+            color: "var(--blue)",
+            bg: "var(--blue-bg)",
+            border: "var(--blue-border)",
+            use: "Use <strong>ArrayList</strong>. get(i) is O(1). Best for iteration and index-based access.",
+            tags: ["ArrayList", "O(1) get"],
+          },
+          {
+            title: "Frequent head/tail inserts?",
+            icon: "ti-arrows-exchange",
+            color: "var(--teal)",
+            bg: "var(--teal-bg)",
+            border: "var(--teal-border)",
+            use: "Use <strong>ArrayDeque</strong> (preferred) or <strong>LinkedList</strong>. Both O(1) at ends. ArrayDeque has no null support.",
+            tags: ["ArrayDeque", "LinkedList", "O(1) ends"],
+          },
+          {
+            title: "Unique elements, O(1) ops?",
+            icon: "ti-hash",
+            color: "var(--purple)",
+            bg: "var(--purple-bg)",
+            border: "var(--purple-border)",
+            use: "Use <strong>HashSet</strong>. No duplicates, O(1) avg add/remove/contains. No order guarantee.",
+            tags: ["HashSet", "No duplicates", "O(1) avg"],
+          },
+          {
+            title: "Unique + sorted elements?",
+            icon: "ti-binary-tree",
+            color: "var(--green)",
+            bg: "var(--green-bg)",
+            border: "var(--green-border)",
+            use: "Use <strong>TreeSet</strong>. Sorted NavigableSet. O(log n) for all ops. Cannot store null.",
+            tags: ["TreeSet", "Sorted", "O(log n)"],
+          },
+          {
+            title: "Key-value, fast lookup?",
+            icon: "ti-map",
+            color: "var(--orange)",
+            bg: "var(--orange-bg)",
+            border: "var(--orange-border)",
+            use: "Use <strong>HashMap</strong>. O(1) avg put/get. No order, 1 null key allowed.",
+            tags: ["HashMap", "O(1) avg", "1 null key"],
+          },
+          {
+            title: "Key-value + insertion order?",
+            icon: "ti-link",
+            color: "var(--blue)",
+            bg: "var(--blue-bg)",
+            border: "var(--blue-border)",
+            use: "Use <strong>LinkedHashMap</strong>. HashMap + insertion order. Great for LRU caches.",
+            tags: ["LinkedHashMap", "Ordered", "LRU cache"],
+          },
+          {
+            title: "Key-value + sorted keys?",
+            icon: "ti-binary-tree",
+            color: "var(--orange)",
+            bg: "var(--orange-bg)",
+            border: "var(--orange-border)",
+            use: "Use <strong>TreeMap</strong>. Keys always sorted. NavigableMap: firstKey(), lastKey(), subMap().",
+            tags: ["TreeMap", "Sorted keys", "NavigableMap"],
+          },
+          {
+            title: "Process by priority?",
+            icon: "ti-sort-ascending",
+            color: "var(--teal)",
+            bg: "var(--teal-bg)",
+            border: "var(--teal-border)",
+            use: "Use <strong>PriorityQueue</strong>. Min-heap: smallest element always dequeues first. O(log n) offer/poll.",
+            tags: ["PriorityQueue", "Min-heap", "O(log n)"],
+          },
+          {
+            title: "Thread-safe list?",
+            icon: "ti-shield-lock",
+            color: "var(--gold)",
+            bg: "var(--gold-bg)",
+            border: "var(--gold-border)",
+            use: "Prefer <strong>CopyOnWriteArrayList</strong> (read-heavy) or <strong>Collections.synchronizedList()</strong>. Avoid Vector in new code.",
+            tags: ["Thread-safe", "CopyOnWriteArrayList", "Avoid Vector"],
+          },
+          {
+            title: "Thread-safe map?",
+            icon: "ti-shield",
+            color: "var(--gold)",
+            bg: "var(--gold-bg)",
+            border: "var(--gold-border)",
+            use: "Use <strong>ConcurrentHashMap</strong>. Segment-level locking, much faster than Hashtable. Never use Hashtable in new code.",
+            tags: ["ConcurrentHashMap", "Thread-safe", "Avoid Hashtable"],
+          },
+          {
+            title: "LIFO stack?",
+            icon: "ti-stack-2",
+            color: "var(--purple)",
+            bg: "var(--purple-bg)",
+            border: "var(--purple-border)",
+            use: "Prefer <strong>ArrayDeque</strong> as a stack (push/pop on same end). Stack class is legacy (extends Vector).",
+            tags: ["ArrayDeque", "LIFO", "Prefer over Stack"],
+          },
+          {
+            title: "Insertion-order unique set?",
+            icon: "ti-link",
+            color: "var(--purple)",
+            bg: "var(--purple-bg)",
+            border: "var(--purple-border)",
+            use: "Use <strong>LinkedHashSet</strong>. HashSet + insertion order. Slightly more memory than HashSet.",
+            tags: ["LinkedHashSet", "Ordered", "Unique"],
+          },
+        ];
+        let html = `<div class="info-card" id="decisionGuide" style="margin-top:0">
+    <div class="sec-label">When to Use What — Decision Guide</div>
+    <div class="cheatsheet-grid">`;
+        for (const c of cards) {
+          html += `<div class="cs-card" style="--cs-color:${c.color};--cs-bg:${c.bg};--cs-border:${c.border}">
+      <div class="cs-card-title"><i class="ti ${c.icon}"></i>${c.title}</div>
+      <div class="cs-use">${c.use}</div>
+      <div class="cs-tag-row">${c.tags.map((t) => `<span class="cs-tag">${t}</span>`).join("")}</div>
+    </div>`;
+        }
+        html += "</div></div>";
+        return html;
+      }
+
+      /* ====================================================
+   HOME VIEW
+==================================================== */
+      function goHome() {
+        curCat = null;
+        curImpl = null;
+        view = "home";
+        updateBreadcrumb();
+        const catMeta = [
+          {
+            name: "List",
+            color: "var(--blue)",
+            bg: "var(--blue-bg)",
+            border: "var(--blue-border)",
+            glow: "var(--blue-glow)",
+          },
+          {
+            name: "Set",
+            color: "var(--purple)",
+            bg: "var(--purple-bg)",
+            border: "var(--purple-border)",
+            glow: "var(--purple-glow)",
+          },
+          {
+            name: "Queue",
+            color: "var(--teal)",
+            bg: "var(--teal-bg)",
+            border: "var(--teal-border)",
+            glow: "var(--teal-glow)",
+          },
+          {
+            name: "Map",
+            color: "var(--orange)",
+            bg: "var(--orange-bg)",
+            border: "var(--orange-border)",
+            glow: "var(--orange-glow)",
+          },
+        ];
+
+        let cardsHTML = '<div class="type-grid">';
+        for (const cm of catMeta) {
+          const d = DATA[cm.name];
+          let implChips = Object.entries(d.impls)
+            .map(
+              ([name, impl]) =>
+                `<div class="tc-impl-chip" onclick="showImpl('${cm.name}','${name}');event.stopPropagation()"><i class="ti ${impl.icon}"></i>${name}</div>`,
+            )
+            .join("");
+          let badges = d.badges
+            .map((b) => `<span class="tc-badge">${b}</span>`)
+            .join("");
+          cardsHTML += `
+      <div class="type-card" onclick="showCat('${cm.name}')"
+        style="--card-color:${cm.color};--card-bg:${cm.bg};--card-border:${cm.border};--card-glow:${cm.glow}"
+        onmousemove="this.style.setProperty('--mx',((event.offsetX/this.offsetWidth)*100)+'%');this.style.setProperty('--my',((event.offsetY/this.offsetHeight)*100)+'%')">
+        <div class="tc-accent"></div>
+        <div class="tc-shine"></div>
+        <div class="tc-glow-orb"></div>
+        <div class="tc-icon"><i class="ti ${d.icon}"></i></div>
+        <div class="tc-name">${cm.name}</div>
+        <div class="tc-desc">${d.desc}</div>
+        <div class="tc-badge-row">${badges}</div>
+        <div class="tc-impl-row">${implChips}</div>
+      </div>`;
+        }
+        cardsHTML += "</div>";
+
+        const hierAll = `<div class="global-hier-card">
+    <div class="sec-label">Full Java Collections Hierarchy</div>
+    <div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+      <defs><marker id="arrG" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+      <rect x="200" y="8" width="130" height="32" rx="8" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+      <text x="265" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Iterable&lt;E&gt;</text>
+      <rect x="185" y="62" width="160" height="32" rx="8" fill="#071230" stroke="#1a3870" stroke-width="1.5"/>
+      <text x="265" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#4f8ef7" font-family="Inter,sans-serif">Collection&lt;E&gt;</text>
+      <line x1="265" y1="40" x2="265" y2="62" stroke="#1a3870" stroke-width="1.5" marker-end="url(#arrG)"/>
+      <rect x="20" y="130" width="100" height="30" rx="7" fill="#041a10" stroke="#0e5530" stroke-width="1.5"/>
+      <text x="70" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#2ecc7a" font-family="Inter,sans-serif">List</text>
+      <rect x="155" y="130" width="100" height="30" rx="7" fill="#120a28" stroke="#3d1f8a" stroke-width="1.5"/>
+      <text x="205" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#9b6cf7" font-family="Inter,sans-serif">Set</text>
+      <rect x="295" y="130" width="150" height="30" rx="7" fill="#041a16" stroke="#0d5548" stroke-width="1.5"/>
+      <text x="370" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#2dcbb0" font-family="Inter,sans-serif">Queue / Deque</text>
+      <line x1="265" y1="94" x2="70" y2="130" stroke="#2a3555" stroke-width="1.2"/>
+      <line x1="265" y1="94" x2="205" y2="130" stroke="#2a3555" stroke-width="1.2"/>
+      <line x1="265" y1="94" x2="370" y2="130" stroke="#2a3555" stroke-width="1.2"/>
+      <rect x="2" y="194" width="92" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="48" y="210" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">ArrayList</text>
+      <rect x="2" y="224" width="92" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="48" y="240" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">LinkedList</text>
+      <rect x="2" y="254" width="92" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="48" y="270" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">Vector/Stack</text>
+      <line x1="70" y1="160" x2="48" y2="194" stroke="#0e5530" stroke-width="1"/>
+      <line x1="70" y1="160" x2="48" y2="224" stroke="#0e5530" stroke-width="1"/>
+      <line x1="70" y1="160" x2="48" y2="254" stroke="#0e5530" stroke-width="1"/>
+      <rect x="148" y="194" width="116" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="206" y="210" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">HashSet</text>
+      <rect x="148" y="224" width="116" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="206" y="240" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">LinkedHashSet</text>
+      <rect x="148" y="254" width="116" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="206" y="270" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">TreeSet</text>
+      <line x1="205" y1="160" x2="206" y2="194" stroke="#3d1f8a" stroke-width="1"/>
+      <line x1="205" y1="160" x2="206" y2="224" stroke="#3d1f8a" stroke-width="1"/>
+      <line x1="205" y1="160" x2="206" y2="254" stroke="#3d1f8a" stroke-width="1"/>
+      <rect x="292" y="194" width="152" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="368" y="210" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">PriorityQueue</text>
+      <rect x="292" y="224" width="152" height="24" rx="5" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="368" y="240" text-anchor="middle" font-size="11" fill="#8a96b8" font-family="Inter,sans-serif">ArrayDeque</text>
+      <line x1="370" y1="160" x2="368" y2="194" stroke="#0d5548" stroke-width="1"/>
+      <line x1="370" y1="160" x2="368" y2="224" stroke="#0d5548" stroke-width="1"/>
+    </svg></div>
+  </div>`;
+
+        const hierMap = `<div class="global-hier-card">
+    <div class="sec-label">Map Hierarchy <span style="font-size:10px;color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0">(separate root — does not extend Collection)</span></div>
+    <div class="hier-wrap"><svg class="tree-svg" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+      <defs><marker id="arrM2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3a4870"/></marker></defs>
+      <rect x="195" y="8" width="140" height="32" rx="8" fill="#200d00" stroke="#6b3010" stroke-width="1.5"/>
+      <text x="265" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#f07d3e" font-family="Inter,sans-serif">Map&lt;K,V&gt;</text>
+      <rect x="175" y="60" width="180" height="26" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1.2"/>
+      <text x="265" y="77" text-anchor="middle" font-size="11" fill="#4e5d84" font-family="Inter,sans-serif">AbstractMap&lt;K,V&gt;</text>
+      <line x1="265" y1="40" x2="265" y2="60" stroke="#6b3010" stroke-width="1.5" marker-end="url(#arrM2)"/>
+      <rect x="370" y="8" width="150" height="32" rx="8" fill="#200d00" stroke="#6b3010" stroke-width="1"/>
+      <text x="445" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="#f07d3e" font-family="Inter,sans-serif">SortedMap&lt;K,V&gt;</text>
+      <line x1="345" y1="24" x2="370" y2="24" stroke="#6b3010" stroke-width="1" stroke-dasharray="4,2"/>
+      <rect x="368" y="55" width="154" height="26" rx="6" fill="#200d00" stroke="#6b3010" stroke-width="1"/>
+      <text x="445" y="72" text-anchor="middle" font-size="11" fill="#f07d3e" font-family="Inter,sans-serif">NavigableMap&lt;K,V&gt;</text>
+      <line x1="445" y1="40" x2="445" y2="55" stroke="#6b3010" stroke-width="1"/>
+      <rect x="16" y="120" width="118" height="28" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="75" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#8a96b8" font-family="Inter,sans-serif">HashMap</text>
+      <line x1="265" y1="86" x2="75" y2="120" stroke="#6b3010" stroke-width="1"/>
+      <rect x="16" y="162" width="148" height="28" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="90" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#8a96b8" font-family="Inter,sans-serif">LinkedHashMap</text>
+      <line x1="75" y1="148" x2="90" y2="162" stroke="#6b3010" stroke-width="1"/>
+      <rect x="186" y="120" width="108" height="28" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="240" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#8a96b8" font-family="Inter,sans-serif">Hashtable</text>
+      <text x="240" y="158" text-anchor="middle" font-size="9" fill="#4e5d84" font-family="Inter,sans-serif">legacy / synchronized</text>
+      <line x1="265" y1="86" x2="240" y2="120" stroke="#6b3010" stroke-width="1"/>
+      <rect x="388" y="110" width="118" height="28" rx="6" fill="#0d1018" stroke="#1f2940" stroke-width="1"/>
+      <text x="447" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#8a96b8" font-family="Inter,sans-serif">TreeMap</text>
+      <line x1="445" y1="81" x2="447" y2="110" stroke="#6b3010" stroke-width="1"/>
+    </svg></div>
+  </div>`;
+
+        document.getElementById("mainContent").innerHTML = `
+    <div class="hero">
+      <div class="hero-title">Java Collections Framework</div>
+      <div class="hero-sub">Interactive visualizer &amp; deep-dive reference</div>
+    </div>
+    <div>
+      <div class="sec-label">Collection Types</div>
+      ${cardsHTML}
+    </div>
+    <div>
+      <div class="sec-label">Quick Actions</div>
+      <div class="button-wrapper">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-demo" onclick="showCompare()"><i class="ti ti-table"></i>Compare All 13 Implementations</button>
+        <button class="btn-demo" style="background:linear-gradient(135deg,#2a1a6b,#5a3fb0,#2a1a6b);border-color:#5a3fb0;box-shadow:0 4px 16px rgba(155,108,247,0.3)" onclick="showCompare();setTimeout(()=>{const el=document.getElementById('decisionGuide');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},200)"><i class="ti ti-bulb"></i>Decision Cheat Sheet</button>
+      </div>
+    </div>
+    </div>
+    ${hierAll}
+    ${hierMap}
+  `;
+      }
+
+      /* ====================================================
+   UTILITIES
+==================================================== */
+      function switchTab(btn, tabId) {
+        const card = btn.closest(".info-card");
+        card
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        card
+          .querySelectorAll(".tab-pane")
+          .forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        card.querySelector("#" + tabId)?.classList.add("active");
+      }
+      function copyCode(btn) {
+        const pre = btn.nextElementSibling;
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+          btn.innerHTML = '<i class="ti ti-check"></i> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="ti ti-copy"></i> Copy';
+          }, 2000);
+        });
+      }
+
+      /* ====================================================
+   DEMO ENGINE
+==================================================== */
+      let _demoTimer = null;
+      let _demoVS = {};
+      let _demoStep = 0;
+      let _demoScript = [];
+      let _demoRunning = false;
+      let _demoSpeed = 900;
+
+      function getDemoScript(vizType, impl) {
+        switch (vizType) {
+          case "array":
+            if (impl === "Stack")
+              return [
+                {
+                  elem: "Page1",
+                  desc: 'push("Page1") — add to top of stack, O(1)',
+                  op: () => {
+                    _demoVS.items.push("Page1");
+                    _demoVS.capacity = 10;
+                    _demoVS.pushAnim = 0;
+                  },
+                },
+                {
+                  elem: "Page2",
+                  desc: 'push("Page2") — add to top, O(1)',
+                  op: () => {
+                    _demoVS.pushAnim = -1;
+                    _demoVS.items.push("Page2");
+                    _demoVS.pushAnim = 1;
+                  },
+                },
+                {
+                  elem: "Page3",
+                  desc: 'push("Page3") — add to top, O(1)',
+                  op: () => {
+                    _demoVS.pushAnim = -1;
+                    _demoVS.items.push("Page3");
+                    _demoVS.pushAnim = 2;
+                  },
+                },
+                {
+                  elem: "peek → Page3",
+                  desc: 'peek() → "Page3" — view top without removing, O(1)',
+                  op: () => {
+                    _demoVS.pushAnim = -1;
+                    _demoVS.highlight = 2;
+                  },
+                },
+                {
+                  elem: "pop → Page3",
+                  desc: 'pop() → removes "Page3" — LIFO: last in, first out',
+                  op: () => {
+                    _demoVS.highlight = -1;
+                    _demoVS.popAnim = 2;
+                  },
+                  after: () => {
+                    _demoVS.items.pop();
+                    _demoVS.popAnim = -1;
+                  },
+                },
+                {
+                  elem: "pop → Page2",
+                  desc: 'pop() → removes "Page2"',
+                  op: () => {
+                    _demoVS.popAnim = 1;
+                  },
+                  after: () => {
+                    _demoVS.items.pop();
+                    _demoVS.popAnim = -1;
+                  },
+                },
+                {
+                  elem: "Done ✓",
+                  desc: "Stack is empty — LIFO order demonstrated ✓",
+                  op: () => {
+                    _demoVS.items.pop();
+                  },
+                },
+              ];
+            return [
+              {
+                elem: '"London"',
+                desc: 'add("London") — appended at index 0, O(1) amortized',
+                op: () => {
+                  _demoVS.items = ["London"];
+                  _demoVS.capacity = 10;
+                  _demoVS.highlight = 0;
+                  _demoVS.resized = false;
+                },
+              },
+              {
+                elem: '"Paris"',
+                desc: 'add("Paris") — appended at index 1, O(1) amortized',
+                op: () => {
+                  _demoVS.items.push("Paris");
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: '"Tokyo"',
+                desc: 'add("Tokyo") — appended at index 2',
+                op: () => {
+                  _demoVS.items.push("Tokyo");
+                  _demoVS.highlight = 2;
+                },
+              },
+              {
+                elem: '"Berlin" → index 0',
+                desc: 'add(0,"Berlin") — insert at head, O(n): all elements shift right →',
+                op: () => {
+                  _demoVS.items.unshift("Berlin");
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: 'get(2) → "Paris"',
+                desc: 'get(2) → "Paris" — direct array index access, O(1)',
+                op: () => {
+                  _demoVS.highlight = -1;
+                  _demoVS.searchHit = 2;
+                },
+              },
+              {
+                elem: "remove index 0",
+                desc: 'remove(0) — delete "Berlin", O(n): elements shift left ←',
+                op: () => {
+                  _demoVS.searchHit = -1;
+                  _demoVS.removeAnim = 0;
+                },
+                after: () => {
+                  _demoVS.items.shift();
+                  _demoVS.removeAnim = -1;
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "Final state — 3 elements. ArrayList is resizable Object[] ✓",
+                op: () => {
+                  _demoVS.highlight = -1;
+                },
+              },
+            ];
+          case "linked":
+            return [
+              {
+                elem: '"Thames"',
+                desc: 'addLast("Thames") — new Node created at tail, O(1)',
+                op: () => {
+                  _demoVS.items = ["Thames"];
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: '"Tower"',
+                desc: 'addLast("Tower") — rewire tail pointer only, O(1)',
+                op: () => {
+                  _demoVS.items.push("Tower");
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: '"Big Ben" → HEAD',
+                desc: 'addFirst("Big Ben") — rewire head pointer only, O(1)',
+                op: () => {
+                  _demoVS.items.unshift("Big Ben");
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: '"Hyde Park"',
+                desc: 'addLast("Hyde Park") — constant time regardless of size',
+                op: () => {
+                  _demoVS.items.push("Hyde Park");
+                  _demoVS.highlight = 3;
+                },
+              },
+              {
+                elem: 'get(2) → "Tower"',
+                desc: 'get(2) → "Tower" — must traverse from head, O(n)',
+                op: () => {
+                  _demoVS.highlight = 2;
+                },
+              },
+              {
+                elem: 'remove "Thames"',
+                desc: 'remove(1) — unlink "Thames" node, O(1) pointer rewire',
+                op: () => {
+                  _demoVS.removeAnim = 1;
+                },
+                after: () => {
+                  _demoVS.items.splice(1, 1);
+                  _demoVS.removeAnim = -1;
+                  _demoVS.highlight = -1;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "Doubly-linked list — prev/next pointers, no shifting ✓",
+                op: () => {},
+              },
+            ];
+          case "stack":
+            return [
+              {
+                elem: "Task1",
+                desc: 'push("Task1") — placed at top of LIFO stack, O(1)',
+                op: () => {
+                  _demoVS.items = ["Task1"];
+                  _demoVS.capacity = 10;
+                  _demoVS.pushAnim = 0;
+                },
+              },
+              {
+                elem: "Task2",
+                desc: 'push("Task2") — new top, O(1)',
+                op: () => {
+                  _demoVS.pushAnim = -1;
+                  _demoVS.items.push("Task2");
+                  _demoVS.pushAnim = 1;
+                },
+              },
+              {
+                elem: "Task3",
+                desc: 'push("Task3") — new top, O(1)',
+                op: () => {
+                  _demoVS.pushAnim = -1;
+                  _demoVS.items.push("Task3");
+                  _demoVS.pushAnim = 2;
+                },
+              },
+              {
+                elem: "peek → Task3",
+                desc: 'peek() → "Task3" — view top without removing, O(1)',
+                op: () => {
+                  _demoVS.pushAnim = -1;
+                  _demoVS.highlight = 2;
+                },
+              },
+              {
+                elem: "pop → Task3",
+                desc: 'pop() → removes "Task3" — Last In, First Out',
+                op: () => {
+                  _demoVS.highlight = -1;
+                  _demoVS.popAnim = 2;
+                },
+                after: () => {
+                  _demoVS.items.pop();
+                  _demoVS.popAnim = -1;
+                },
+              },
+              {
+                elem: "pop → Task2",
+                desc: 'pop() → removes "Task2"',
+                op: () => {
+                  _demoVS.popAnim = 1;
+                },
+                after: () => {
+                  _demoVS.items.pop();
+                  _demoVS.popAnim = -1;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: 'Stack has "Task1" — LIFO order demonstrated ✓',
+                op: () => {},
+              },
+            ];
+          case "hashset":
+            return [
+              {
+                elem: '"apple"',
+                desc: 'add("apple") — hash computed, placed in bucket, O(1) avg',
+                op: () => {
+                  _demoVS.items = ["apple"];
+                  _demoVS.highlight = 0;
+                  _demoVS.dupReject = false;
+                },
+              },
+              {
+                elem: '"banana"',
+                desc: 'add("banana") — different hash → different slot, O(1)',
+                op: () => {
+                  _demoVS.items.push("banana");
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: '"cherry"',
+                desc: 'add("cherry") — O(1) average with hash table',
+                op: () => {
+                  _demoVS.items.push("cherry");
+                  _demoVS.highlight = 2;
+                },
+              },
+              {
+                elem: '"apple" ✗ DUP',
+                desc: 'add("apple") → REJECTED! HashSet enforces uniqueness',
+                op: () => {
+                  _demoVS.highlight = -1;
+                  _demoVS.dupReject = true;
+                },
+              },
+              {
+                elem: 'contains "banana"',
+                desc: 'contains("banana") → true — hash lookup O(1)',
+                op: () => {
+                  _demoVS.dupReject = false;
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: 'remove "banana"',
+                desc: 'remove("banana") — hash to bucket, delete, O(1) avg',
+                op: () => {
+                  _demoVS.removeAnim = 1;
+                },
+                after: () => {
+                  _demoVS.items.splice(1, 1);
+                  _demoVS.removeAnim = -1;
+                  _demoVS.highlight = -1;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "HashSet — no duplicates, O(1) ops, backed by HashMap ✓",
+                op: () => {},
+              },
+            ];
+          case "linkedhashset":
+            return [
+              {
+                elem: '"Mon"',
+                desc: 'add("Mon") — inserted, insertion order tracked',
+                op: () => {
+                  _demoVS.items = ["Mon"];
+                  _demoVS.highlight = 0;
+                  _demoVS.dupReject = false;
+                },
+              },
+              {
+                elem: '"Tue"',
+                desc: 'add("Tue") — order: Mon → Tue',
+                op: () => {
+                  _demoVS.items.push("Tue");
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: '"Wed"',
+                desc: 'add("Wed") — order: Mon → Tue → Wed preserved',
+                op: () => {
+                  _demoVS.items.push("Wed");
+                  _demoVS.highlight = 2;
+                },
+              },
+              {
+                elem: '"Mon" ✗ DUP',
+                desc: 'add("Mon") → REJECTED! Duplicate — LinkedHashSet is still a Set',
+                op: () => {
+                  _demoVS.highlight = -1;
+                  _demoVS.dupReject = true;
+                },
+              },
+              {
+                elem: 'contains "Tue"',
+                desc: 'contains("Tue") → true — O(1) hash check',
+                op: () => {
+                  _demoVS.dupReject = false;
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: 'remove "Tue"',
+                desc: 'remove("Tue") — unlinked from doubly-linked chain',
+                op: () => {
+                  _demoVS.removeAnim = 1;
+                },
+                after: () => {
+                  _demoVS.items.splice(1, 1);
+                  _demoVS.removeAnim = -1;
+                  _demoVS.highlight = -1;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "Iteration order: Mon → Wed (insertion order maintained) ✓",
+                op: () => {},
+              },
+            ];
+          case "bst":
+            return [
+              {
+                elem: "insert 50",
+                desc: "add(50) — becomes root of the Red-Black tree",
+                op: () => {
+                  _demoVS.items = ["50"];
+                  _demoVS.highlightKey = "50";
+                },
+              },
+              {
+                elem: "insert 20 (left)",
+                desc: "add(20) — 20 < 50, goes LEFT subtree, O(log n)",
+                op: () => {
+                  _demoVS.items.push("20");
+                  _demoVS.highlightKey = "20";
+                },
+              },
+              {
+                elem: "insert 80 (right)",
+                desc: "add(80) — 80 > 50, goes RIGHT subtree, O(log n)",
+                op: () => {
+                  _demoVS.items.push("80");
+                  _demoVS.highlightKey = "80";
+                },
+              },
+              {
+                elem: "insert 10",
+                desc: "add(10) — 10 < 50, 10 < 20, goes LEFT of 20",
+                op: () => {
+                  _demoVS.items.push("10");
+                  _demoVS.highlightKey = "10";
+                },
+              },
+              {
+                elem: "insert 60",
+                desc: "add(60) — 60 > 50, 60 < 80, goes LEFT of 80",
+                op: () => {
+                  _demoVS.items.push("60");
+                  _demoVS.highlightKey = "60";
+                },
+              },
+              {
+                elem: "search 60 → found",
+                desc: "contains(60) → search path: 50→80→60 found, O(log n)",
+                op: () => {
+                  _demoVS.searchHit = "60";
+                  _demoVS.highlightKey = null;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "TreeSet always sorted. In-order: 10, 20, 50, 60, 80 ✓",
+                op: () => {
+                  _demoVS.searchHit = null;
+                },
+              },
+            ];
+          case "hashmap":
+            return [
+              {
+                elem: '"name" → "Alice"',
+                desc: 'put("name","Alice") — hashed, stored in bucket, O(1) avg',
+                op: () => {
+                  _demoVS.buckets = Array.from({ length: 8 }, () => ({}));
+                  const b = simpleHash("name", 8);
+                  _demoVS.buckets[b]["name"] = "Alice";
+                  _demoVS.highlightKey = "name";
+                },
+              },
+              {
+                elem: '"city" → "London"',
+                desc: 'put("city","London") — different bucket (different hash)',
+                op: () => {
+                  const b = simpleHash("city", 8);
+                  _demoVS.buckets[b]["city"] = "London";
+                  _demoVS.highlightKey = "city";
+                },
+              },
+              {
+                elem: '"age" → "30"',
+                desc: 'put("age","30") — stored in its hashed bucket',
+                op: () => {
+                  const b = simpleHash("age", 8);
+                  _demoVS.buckets[b]["age"] = "30";
+                  _demoVS.highlightKey = "age";
+                },
+              },
+              {
+                elem: '"city" → "Paris" (overwrite)',
+                desc: 'put("city","Paris") — same key overwrites! "London" → "Paris"',
+                op: () => {
+                  const b = simpleHash("city", 8);
+                  _demoVS.buckets[b]["city"] = "Paris";
+                  _demoVS.highlightKey = "city";
+                },
+              },
+              {
+                elem: 'get "name" → "Alice"',
+                desc: 'get("name") → "Alice" — hash to bucket, retrieve, O(1) avg',
+                op: () => {
+                  _demoVS.highlightKey = "name";
+                },
+              },
+              {
+                elem: 'remove "age"',
+                desc: 'remove("age") — hash to bucket, delete entry, O(1) avg',
+                op: () => {
+                  const b = simpleHash("age", 8);
+                  delete _demoVS.buckets[b]["age"];
+                  _demoVS.removeKey = "age";
+                },
+                after: () => {
+                  _demoVS.removeKey = null;
+                  _demoVS.highlightKey = null;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "HashMap: O(1) avg put/get/remove. bucket = hash(key) % capacity ✓",
+                op: () => {},
+              },
+            ];
+          case "treemap":
+            return [
+              {
+                elem: '"Cherry" → 1',
+                desc: 'put("Cherry",1) — root of sorted tree',
+                op: () => {
+                  _demoVS.mapEntries = [{ k: "Cherry", v: "1" }];
+                  _demoVS.highlightKey = "Cherry";
+                },
+              },
+              {
+                elem: '"Apple" → 3 (left)',
+                desc: 'put("Apple",3) — "Apple" < "Cherry", goes LEFT, O(log n)',
+                op: () => {
+                  _demoVS.mapEntries.push({ k: "Apple", v: "3" });
+                  _demoVS.highlightKey = "Apple";
+                },
+              },
+              {
+                elem: '"Mango" → 7 (right)',
+                desc: 'put("Mango",7) — "Mango" > "Cherry", goes RIGHT',
+                op: () => {
+                  _demoVS.mapEntries.push({ k: "Mango", v: "7" });
+                  _demoVS.highlightKey = "Mango";
+                },
+              },
+              {
+                elem: '"Banana" → 5',
+                desc: 'put("Banana",5) — "Banana" between Apple and Cherry',
+                op: () => {
+                  _demoVS.mapEntries.push({ k: "Banana", v: "5" });
+                  _demoVS.highlightKey = "Banana";
+                },
+              },
+              {
+                elem: 'get "Cherry" → 1',
+                desc: 'get("Cherry") → "1" — O(log n) tree traversal',
+                op: () => {
+                  _demoVS.highlightKey = "Cherry";
+                },
+              },
+              {
+                elem: 'remove "Cherry"',
+                desc: 'remove("Cherry") — rebalanced after deletion, O(log n)',
+                op: () => {
+                  _demoVS.mapEntries = _demoVS.mapEntries.filter(
+                    (e) => e.k !== "Cherry",
+                  );
+                  _demoVS.highlightKey = null;
+                },
+              },
+              {
+                elem: "Done ✓",
+                desc: "Keys always sorted: Apple → Banana → Mango — NavigableMap ✓",
+                op: () => {},
+              },
+            ];
+          case "pqueue":
+            return [
+              {
+                elem: "offer 30",
+                desc: "offer(30) — added to heap, sifts up to find position",
+                op: () => {
+                  _demoVS.heap = [30];
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "offer 10 (sifts up)",
+                desc: "offer(10) — 10 < 30: sifts UP, becomes new root (minimum)",
+                op: () => {
+                  _demoVS.heap.push(10);
+                  heapSiftUp(_demoVS.heap, _demoVS.heap.length - 1);
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "offer 20",
+                desc: "offer(20) — 20 > 10: stays as right child of root",
+                op: () => {
+                  _demoVS.heap.push(20);
+                  heapSiftUp(_demoVS.heap, _demoVS.heap.length - 1);
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "offer 5 → new MIN",
+                desc: "offer(5) — 5 is minimum! Sifts all the way up to root",
+                op: () => {
+                  _demoVS.heap.push(5);
+                  heapSiftUp(_demoVS.heap, _demoVS.heap.length - 1);
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "peek → 5 (min)",
+                desc: "peek() → 5 — always O(1): minimum is at index [0]",
+                op: () => {
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "poll → removes 5",
+                desc: "poll() → removes 5 (min). Last element moves to root, sifts DOWN",
+                op: () => {
+                  _demoVS.heapRM = 0;
+                },
+                after: () => {
+                  _demoVS.heap[0] = _demoVS.heap[_demoVS.heap.length - 1];
+                  _demoVS.heap.pop();
+                  heapSiftDown(_demoVS.heap, 0);
+                  _demoVS.heapRM = -1;
+                  _demoVS.heapHL = 0;
+                },
+              },
+              {
+                elem: "new min = 10",
+                desc: "New min = 10. PriorityQueue: O(log n) insert/delete, O(1) peek ✓",
+                op: () => {},
+              },
+            ];
+          case "deque":
+            return [
+              {
+                elem: '"JobA" → TAIL',
+                desc: 'offerLast("JobA") — enqueue at TAIL, O(1)',
+                op: () => {
+                  _demoVS.items = ["JobA"];
+                  _demoVS.capacity = 16;
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: '"JobB" → TAIL',
+                desc: 'offerLast("JobB") — enqueue at TAIL, O(1)',
+                op: () => {
+                  _demoVS.items.push("JobB");
+                  _demoVS.highlight = 1;
+                },
+              },
+              {
+                elem: '"URGENT" → HEAD',
+                desc: 'offerFirst("URGENT") — enqueue at HEAD — deque allows both ends!',
+                op: () => {
+                  _demoVS.items.unshift("URGENT");
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: '"JobC" → TAIL',
+                desc: 'offerLast("JobC") — add another to tail',
+                op: () => {
+                  _demoVS.items.push("JobC");
+                  _demoVS.highlight = _demoVS.items.length - 1;
+                },
+              },
+              {
+                elem: 'peek HEAD → "URGENT"',
+                desc: 'peekFirst() → "URGENT" — view head without removing, O(1)',
+                op: () => {
+                  _demoVS.highlight = 0;
+                },
+              },
+              {
+                elem: 'poll HEAD "URGENT"',
+                desc: 'pollFirst() → remove "URGENT" from HEAD, O(1)',
+                op: () => {
+                  _demoVS.removeAnim = 0;
+                },
+                after: () => {
+                  _demoVS.items.shift();
+                  _demoVS.removeAnim = -1;
+                  _demoVS.highlight = -1;
+                },
+              },
+              {
+                elem: 'poll TAIL "JobC"',
+                desc: 'pollLast() → remove "JobC" from TAIL, O(1) — no shifting ✓',
+                op: () => {
+                  _demoVS.removeAnim = _demoVS.items.length - 1;
+                },
+                after: () => {
+                  _demoVS.items.pop();
+                  _demoVS.removeAnim = -1;
+                },
+              },
+            ];
+          default:
+            return [];
+        }
+      }
+
+      function renderDemoViz(vizType) {
+        const old_VS = VS;
+        VS = _demoVS;
+        let html = getVizHTML(vizType);
+        VS = old_VS;
+        return html;
+      }
+
+      function updateDemoViz(vizType) {
+        const el = document.getElementById("demoVizArea");
+        if (el) el.innerHTML = renderDemoViz(vizType);
+      }
+
+      function stopDemo() {
+        if (_demoTimer) {
+          clearTimeout(_demoTimer);
+          _demoTimer = null;
+        }
+        _demoRunning = false;
+        const pb = document.getElementById("demoPlayBtn");
+        if (pb) {
+          pb.disabled = false;
+          pb.innerHTML = '<i class="ti ti-player-play"></i>Play Demo';
+        }
+      }
+
+      function runDemoStep(vizType, impl) {
+        if (!_demoRunning) return;
+        if (_demoStep >= _demoScript.length) {
+          stopDemo();
+          const desc = document.getElementById("demoDesc");
+          if (desc)
+            desc.innerHTML =
+              '<i class="ti ti-check" style="color:var(--green)"></i><span style="color:var(--green)">Demo complete! ✓</span>';
+          const badge = document.getElementById("demoElemBadge");
+          if (badge) {
+            badge.style.display = "none";
+          }
+          updateDemoDots(vizType);
+          return;
+        }
+        const step = _demoScript[_demoStep];
+        if (step.op) step.op();
+        updateDemoViz(vizType);
+        updateDemoDots(vizType);
+        const desc = document.getElementById("demoDesc");
+        if (desc)
+          desc.innerHTML = `<span class="demo-step-badge">${_demoStep + 1}</span>${step.desc}`;
+        // Show element badge
+        const badge = document.getElementById("demoElemBadge");
+        const label = document.getElementById("demoElemLabel");
+        if (badge && label && step.elem) {
+          label.textContent = step.elem;
+          badge.style.display = "inline-flex";
+          badge.style.animation = "none";
+          requestAnimationFrame(() => {
+            badge.style.animation = "elemPop .3s ease";
+          });
+        } else if (badge) {
+          badge.style.display = "none";
+        }
+        _demoStep++;
+        const delay = parseInt(
+          document.getElementById("demoSpeed")?.value || _demoSpeed,
+        );
+        if (step.after) {
+          _demoTimer = setTimeout(() => {
+            step.after();
+            updateDemoViz(vizType);
+            _demoTimer = setTimeout(
+              () => runDemoStep(vizType, impl),
+              delay * 0.4,
+            );
+          }, delay * 0.6);
+        } else {
+          _demoTimer = setTimeout(() => runDemoStep(vizType, impl), delay);
+        }
+      }
+
+      function updateDemoDots() {
+        const wrap = document.getElementById("demoDots");
+        if (!wrap) return;
+        let h = "";
+        for (let i = 0; i < _demoScript.length; i++) {
+          const cls =
+            i < _demoStep ? "done" : i === _demoStep - 1 ? "active" : "";
+          h += `<div class="demo-dot ${cls}"></div>`;
+        }
+        wrap.innerHTML = h;
+      }
+
+      function startDemo(cat, impl) {
+        stopDemo();
+        const d = DATA[cat].impls[impl];
+        _demoVS = {
+          highlight: -1,
+          removeAnim: -1,
+          searchHit: null,
+          highlightKey: null,
+          dupReject: false,
+          resized: false,
+          oldCap: 0,
+          heapHL: -1,
+          heapRM: -1,
+          pushAnim: -1,
+          popAnim: -1,
+          removeKey: null,
+          mapEntries: [],
+        };
+        if (d.vizType === "array" || d.vizType === "stack") {
+          _demoVS.items = [];
+          _demoVS.capacity = 10;
+        } else if (
+          d.vizType === "linked" ||
+          d.vizType === "hashset" ||
+          d.vizType === "linkedhashset" ||
+          d.vizType === "deque"
+        ) {
+          _demoVS.items = [];
+        } else if (d.vizType === "bst") {
+          _demoVS.items = [];
+        } else if (d.vizType === "hashmap") {
+          _demoVS.buckets = Array.from({ length: 8 }, () => ({}));
+        } else if (d.vizType === "pqueue") {
+          _demoVS.heap = [];
+        }
+        _demoScript = getDemoScript(d.vizType, impl);
+        _demoStep = 0;
+        _demoRunning = true;
+        const pb = document.getElementById("demoPlayBtn");
+        if (pb) {
+          pb.disabled = true;
+          pb.innerHTML = '<i class="ti ti-player-pause"></i>Playing...';
+        }
+        const desc = document.getElementById("demoDesc");
+        if (desc)
+          desc.innerHTML =
+            '<span class="demo-step-badge">▶</span>Starting demo...';
+        updateDemoViz(d.vizType);
+        runDemoStep(d.vizType, impl);
+      }
+
+      function resetDemoView(cat, impl) {
+        stopDemo();
+        const d = DATA[cat].impls[impl];
+        _demoVS = {
+          highlight: -1,
+          removeAnim: -1,
+          searchHit: null,
+          highlightKey: null,
+          dupReject: false,
+          resized: false,
+          oldCap: 0,
+          heapHL: -1,
+          heapRM: -1,
+          pushAnim: -1,
+          popAnim: -1,
+          removeKey: null,
+          mapEntries: [],
+        };
+        if (d.vizType === "array" || d.vizType === "stack") {
+          _demoVS.items = [];
+          _demoVS.capacity = 10;
+        } else if (
+          d.vizType === "linked" ||
+          d.vizType === "hashset" ||
+          d.vizType === "linkedhashset" ||
+          d.vizType === "deque"
+        ) {
+          _demoVS.items = [];
+        } else if (d.vizType === "bst") {
+          _demoVS.items = [];
+        } else if (d.vizType === "hashmap") {
+          _demoVS.buckets = Array.from({ length: 8 }, () => ({}));
+        } else if (d.vizType === "pqueue") {
+          _demoVS.heap = [];
+        }
+        _demoStep = 0;
+        updateDemoViz(d.vizType);
+        const desc = document.getElementById("demoDesc");
+        if (desc)
+          desc.innerHTML =
+            '<i class="ti ti-player-play" style="color:var(--blue2)"></i>Click ▶ Play Demo to watch a step-by-step animation';
+        const badge = document.getElementById("demoElemBadge");
+        if (badge) badge.style.display = "none";
+        updateDemoDots();
+        const pb = document.getElementById("demoPlayBtn");
+        if (pb) {
+          pb.disabled = false;
+          pb.innerHTML = '<i class="ti ti-player-play"></i>Play Demo';
+        }
+      }
+
+      /* ====================================================
+   INIT
+==================================================== */
+      goHome();
+    </script>
+  </body>
+</html>
